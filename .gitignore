@@ -21,6 +21,7 @@ wp-content/plugins/**
 !wp-content/mu-plugins/mandr-cpt
 !wp-content/mu-plugins/mandr-cpt/**
 !wp-content/mu-plugins/mandr-cpt/mandr-cpt.php
+!wp-content/mu-plugins/msfcu-edge-cache-purge.php
 
 !wp-content/plugins/mandr-page-scripts
 !wp-content/plugins/mandr-page-scripts/**

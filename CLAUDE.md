@@ -26,7 +26,7 @@ in `AGENTS.md`.
   `run_api_function` tool. Edit ACF content in **wp-admin**, or with **WP-CLI** (`wp acf`, or
   `update_field()` via `wp eval`) against the Local site. The base CLAUDE.md's "MCP Setup"
   workflow does not apply — ignore it.
-- **Different module set** — 16 flexible-content layouts (below), not the base theme's ~17.
+- **Different module set** — 21 flexible-content layouts (below), not the base theme's ~17.
   The base modules (faqs, blog_post_list, gallery_list, locations_map_cards,
   locations_search_form, media_gallery, project_list, team_members, testimonials, video_cards,
   video_full_width) **do not exist** as page-builder layouts here.
@@ -61,7 +61,7 @@ in `AGENTS.md`.
 
 ---
 
-## All Available Modules (16 layouts)
+## All Available Modules (21 layouts)
 
 Source of truth: `views/global/modules/modules.php` + `views/global/modules/module-acf.json`.
 
@@ -83,6 +83,14 @@ Source of truth: `views/global/modules/modules.php` + `views/global/modules/modu
 | `locations` | Locations | `locations/` |
 | `rates_list` | Rates List | `rates-list/` |
 | `table` | Table | `table/` |
+| `reviews` | Reviews | `reviews/` |
+| `video_testimonial` | Video Testimonial | `video-testimonial/` |
+| `cards_media` | Cards: Image or Icon | `cards-media/` |
+| `icon_list` | Icon List | `icon-list/` |
+| `loan_calculator` | Loan Calculator | `loan-calculator/` |
+
+> The last five were added for the loan landing pages and exist **only** in the standard-page field
+> group (`group_6973d68b9deae.json`). Their design styles are scoped to landing pages.
 
 > **Note:** `modules.php` also has a branch for `stats_list` (template `stats-list/`), but
 > `stats_list` is **not** an available layout in the ACF flexible-content field — it's a
@@ -445,6 +453,26 @@ The rate number sub-field name is literally `rate_#`.
 }
 ```
 Column-major: each `columns` entry is a column with its own `rows` repeater of `cell` values.
+Standard pages also have optional `intro_content`, `outro_content`, `background` and
+`highlighted_column` (`"0"` = theme default, `"1"`–`"4"`).
+
+---
+
+### Landing pages and their modules
+A page with the `landing-page` term in `page_category` uses `header-landing.php`,
+`footer-landing.php`, the hero from the "Landing Page" field group (`group_c190bf85e4415.json`) and
+then the normal `modules` field. The menu links to the section IDs `rates`, `calculator`, `faqs`
+and `application`; the footer links to `disclosures`. All five modules below also take `tag_type`, `container_width`,
+`unique_identifiers`, `padding` and `background`.
+
+- `reviews`: `intro_content`, `reviews[]` → `{ review, name }`
+- `video_testimonial`: `video_link` (YouTube URL), `poster_image` (ID), `quote`, `name`
+- `cards_media`: `intro_content`, `cards[]` → `{ media_type, image, eyebrow, content }`,
+  `outro_content`, `column_count` (`two`|`three`|`four`), `image_position` (`top`|`bottom`), `staggered`
+- `icon_list`: `content`, `items[]` → `{ icon, text }`, `image`, `image_position` (`right`|`left`)
+- `loan_calculator`: `calculator_type` (`auto`|`personal`|`refinance`), `intro_content`, `disclaimer`, `outro_content`
+
+CSS class names must not start with `icon-`: the icon font targets `[class^="icon-"]`.
 
 ---
 

@@ -1,0 +1,526 @@
+//Everything here only applies to pages in the "Landing Page" page category, so the rest of the site keeps its own type scale & spacing.
+body.page-category-landing-page {
+    --lp-gutter: 80px;
+    --lp-section: 112px;
+
+    font-size: 20px;
+    line-height: 1.5;
+    color: #0b0b0b;
+
+    @media screen and (max-width: $breakpoint_tablet_medium_landscape) {
+        --lp-gutter: 40px;
+        --lp-section: 80px;
+    }
+
+    @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+        --lp-gutter: 20px;
+        --lp-section: 64px;
+
+        font-size: 16px;
+    }
+
+    //the landing header is shorter than the main site's, so reserve the right space before header.js runs
+    main#main {
+        margin-top: var(--header-height, 119px);
+
+        @media screen and (max-width: $breakpoint_tablet_medium_landscape) {
+            margin-top: var(--header-height, 74px);
+        }
+    }
+
+    //section spacing: "double" is the design's full section padding
+    article > *:has(> .module-settings > .padding[data-top-padding-desktop='double']) {
+        padding-top: var(--lp-section);
+    }
+
+    article > *:has(> .module-settings > .padding[data-bottom-padding-desktop='double']) {
+        padding-bottom: var(--lp-section);
+    }
+
+    article > *:has(+ .callout) {
+        padding-bottom: var(--lp-section) !important;
+    }
+
+    //container widths
+    .container:has(> span.container-settings) {
+        width: 100%;
+        max-width: calc(1280px + 2 * var(--lp-gutter));
+        padding-left: var(--lp-gutter);
+        padding-right: var(--lp-gutter);
+    }
+
+    .container:has(> span.container-settings[data-container-width='slim']) {
+        max-width: calc(768px + 2 * var(--lp-gutter));
+    }
+
+    //same widths for the Standard Content module, which sets them on each row
+    .standard-content .content-row:has(> span.row-settings) .columns {
+        width: 100%;
+        max-width: calc(1280px + 2 * var(--lp-gutter));
+        padding-left: var(--lp-gutter);
+        padding-right: var(--lp-gutter);
+    }
+
+    .standard-content .content-row:has(> span.row-settings[data-container-width='slim']) .columns {
+        max-width: calc(768px + 2 * var(--lp-gutter));
+    }
+
+    h2 {
+        padding-bottom: 34px;
+        color: #0b0b0b;
+        font-size: 40px;
+        line-height: 1.25;
+        letter-spacing: normal;
+
+        @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+            padding-bottom: 28px;
+            font-size: 30px;
+        }
+
+        &:after {
+            bottom: 0;
+        }
+
+        +p {
+            margin-top: 24px;
+        }
+    }
+
+    .intro-content,
+    .outro-content,
+    .callout .content {
+        max-width: 768px;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+
+        h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    }
+
+    .intro-content {
+        margin-bottom: 80px;
+
+        @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+            margin-bottom: 40px;
+        }
+    }
+
+    .outro-content {
+        margin-top: 80px;
+
+        @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+            margin-top: 40px;
+        }
+    }
+
+    .reviews .intro-content {
+        margin-bottom: 32px;
+    }
+
+    .loan-calculator {
+        .intro-content {
+            margin-bottom: 48px;
+
+            @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+                margin-bottom: 32px;
+            }
+        }
+
+        .outro-content {
+            margin-top: 24px;
+        }
+    }
+
+    //buttons don't have the arrow used on the rest of the site
+    a.button,
+    button.button,
+    input[type='submit'] {
+        padding: 10px 24px;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.5;
+
+        @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+            padding: 8px 20px;
+            font-size: 16px;
+        }
+
+        &:after {
+            display: none;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $color_black;
+            outline-offset: 2px;
+        }
+    }
+
+    a.button--outline {
+        padding: 9px 23px;
+        background-color: transparent;
+        border: 1px solid $color_white;
+
+        &:hover,
+        &:focus {
+            background-color: $color_white;
+            color: $color_black;
+        }
+    }
+
+    //red bands
+    .callout {
+        padding-top: var(--lp-section) !important;
+        padding-bottom: var(--lp-section) !important;
+
+        &:before {
+            display: none;
+        }
+
+        .container h2 {
+            padding-bottom: 34px !important;
+            color: $color_white;
+
+            &:after {
+                display: block !important;
+                filter: brightness(0) invert(1);
+            }
+        }
+
+        .button {
+            margin-top: 48px;
+            background-color: $color_white;
+            color: #0b0b0b;
+
+            &:hover,
+            &:focus {
+                background-color: #0b0b0b;
+                color: $color_white;
+            }
+
+            &:focus-visible {
+                outline-color: $color_white;
+            }
+        }
+    }
+
+    //decorative dots
+    .lp-dots,
+    .lp-dots-left {
+        overflow: hidden;
+
+        &:after {
+            content: '';
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 700px;
+            max-width: 60%;
+            height: 520px;
+            background: url('views/conditional/pages/landing-page/assets/images/dot-pattern.svg') right bottom / 700px 520px no-repeat;
+            pointer-events: none;
+            z-index: 0;
+
+            @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+                display: none;
+            }
+        }
+    }
+
+    .lp-dots-left:after {
+        right: auto;
+        bottom: auto;
+        top: 0;
+        left: 0;
+        height: 700px;
+        width: 520px;
+        max-width: 40%;
+        background-size: 700px 520px;
+        transform: rotate(180deg);
+    }
+
+    //faded photo in the top right corner of a light grey section
+    .lp-corner-photo {
+        background-color: #f2f2f2;
+
+        span.module-settings span.background {
+            background-size: auto 440px;
+            background-position: right top;
+            opacity: 0.4;
+
+            @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+                display: none;
+            }
+        }
+    }
+
+    //tables
+    .table {
+        table.data-table {
+            display: table;
+            max-width: 1024px;
+            margin: 0 auto;
+            table-layout: fixed;
+        }
+
+        thead th {
+            padding: 24px;
+            font-size: 26px;
+            line-height: 1.5;
+
+            @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+                padding: 14px 8px;
+                font-size: 18px;
+            }
+        }
+
+        tbody {
+            tr:nth-child(even) {
+                background-color: #f2f2f2;
+            }
+
+            td {
+                padding: 16px 24px;
+                color: #0b0b0b;
+                font-size: 18px;
+                font-weight: 600;
+                line-height: 1.5;
+
+                @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+                    padding: 12px 8px;
+                    font-size: 14px;
+                }
+
+                &:first-child {
+                    font-weight: 400;
+                }
+
+                &:not(:last-child, .is-highlighted) {
+                    border-left: none;
+                }
+            }
+        }
+
+        //on a white section, start with a grey row so the first row doesn't disappear
+        &:not(:has(span.background)) tbody tr {
+            &:nth-child(odd) {
+                background-color: #f2f2f2;
+            }
+
+            &:nth-child(even) {
+                background-color: $color_white;
+            }
+        }
+
+        table.has-highlighted-column {
+            th:first-child {
+                width: 36%;
+
+                @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+                    width: 30%;
+                }
+            }
+
+            th {
+                @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+                    padding: 14px 4px;
+                    font-size: 16px;
+                }
+            }
+
+            tbody td:first-child {
+                font-weight: 700;
+                text-align: left;
+            }
+        }
+    }
+
+    //FAQs
+    .toggles {
+        .intro-content-row {
+            margin-bottom: 0;
+            padding: 0;
+
+            .container {
+                display: block;
+            }
+
+            .intro-content {
+                width: 100%;
+            }
+        }
+
+        .toggles__container {
+            position: relative;
+            z-index: 1;
+        }
+    }
+
+    .toggle {
+        margin-top: 0;
+        background: transparent;
+        border-left: none;
+        border-bottom: 1px solid $color_red;
+
+        &:first-of-type {
+            border-top: 1px solid $color_red;
+        }
+
+        &__trigger {
+            padding: 20px 48px 20px 0;
+            background: transparent;
+            font-size: 20px;
+            line-height: 1.5;
+            letter-spacing: normal;
+            text-transform: none;
+
+            @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+                font-size: 18px;
+            }
+
+            &-icon {
+                right: 10px;
+                width: 11px;
+                height: 11px;
+                border-right: 2px solid #0b0b0b;
+                border-bottom: 2px solid #0b0b0b;
+                transform: translateY(-75%) rotate(45deg);
+
+                &:before {
+                    display: none;
+                }
+            }
+
+            &[aria-expanded='true'] .toggle__trigger-icon {
+                transform: translateY(-25%) rotate(225deg);
+            }
+        }
+
+        &__box {
+            padding: 0 0 24px;
+            font-size: 18px;
+
+            @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+                font-size: 16px;
+            }
+        }
+    }
+
+    //single-column sections: dealers, application, message form, & disclosures
+    .lp-centered .column > {
+
+        h2,
+        p {
+            text-align: center;
+        }
+
+        h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    }
+
+    ul.dealer-list {
+        columns: 3;
+        column-gap: 48px;
+        list-style: disc;
+        margin: 48px 0 0;
+        padding-left: 20px;
+
+        @media screen and (max-width: $breakpoint_before_tablet) {
+            columns: 2;
+        }
+
+        @media screen and (max-width: $breakpoint_before_mobile_large) {
+            columns: 1;
+            margin-top: 32px;
+        }
+
+        li {
+            margin: 0;
+            line-height: 1.5;
+            list-style: inherit;
+            break-inside: avoid;
+        }
+
+        +p {
+            margin-top: 48px;
+        }
+    }
+
+    .lp-disclosures {
+        h2 {
+            font-size: 30px;
+        }
+
+        p {
+            font-size: 16px;
+        }
+    }
+
+    //message form
+    .gform_wrapper {
+        margin-top: 40px;
+
+        .gform_fields {
+            gap: 24px;
+        }
+
+        .gfield_label {
+            margin-bottom: 8px;
+            font-size: 18px !important;
+            font-weight: 400 !important;
+
+            @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+                font-size: 16px !important;
+            }
+        }
+
+        .ginput_container {
+
+            input,
+            textarea {
+                min-height: 48px !important;
+                padding: 8px 16px;
+                background-color: $color_white !important;
+                border-radius: 0;
+                box-shadow: none;
+                color: #0b0b0b;
+                font-size: 18px;
+
+                &:focus-visible {
+                    outline: 2px solid $color_red;
+                    outline-offset: 1px;
+                }
+            }
+
+            textarea {
+                height: 176px;
+            }
+        }
+
+        .gfield--type-html {
+            font-size: 18px;
+            font-style: italic;
+            line-height: 1.5;
+
+            @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+                font-size: 16px;
+            }
+        }
+
+        .gform_footer {
+            justify-content: center;
+            margin: 40px 0 0;
+            padding: 0;
+        }
+    }
+
+    .gform_confirmation_message {
+        margin-top: 40px;
+        font-size: 20px;
+        font-weight: 400;
+    }
+}

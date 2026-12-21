@@ -1,3 +1,29 @@
+//when an editor picks which column to highlight, move the red styling from the last column to that one
+table.data-table.has-highlighted-column {
+    th:last-child:not(.is-highlighted) {
+        background-color: $color_black_alt;
+    }
+
+    td:last-child:not(.is-highlighted) {
+        border-right: none;
+        border-left: none;
+        border-bottom: none;
+    }
+
+    th.is-highlighted {
+        background-color: $color_red;
+    }
+
+    td.is-highlighted {
+        border-left: 2px solid $color_red;
+        border-right: 2px solid $color_red;
+    }
+
+    tr:last-child td.is-highlighted {
+        border-bottom: 2px solid $color_red;
+    }
+}
+
 .table {
     .data-table {
         .table-header {

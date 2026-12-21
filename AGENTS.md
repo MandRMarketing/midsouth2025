@@ -24,7 +24,7 @@ differs from the base.
 - **No child theme.** `mrmastertheme` is the only theme; client-specific styling lives in the
   theme's own SCSS (`library/custom-theme/scss/branding/`) plus an optional M&R branding stylesheet
   toggled by an ACF option (`enable_mandr_theme_styling`).
-- **16 flexible-content module layouts** (see `CLAUDE.md`), not the base theme's set. The base
+- **21 flexible-content module layouts** (see `CLAUDE.md`), not the base theme's set. The base
   modules (faqs, blog_post_list, gallery_list, locations_map_cards, locations_search_form,
   media_gallery, project_list, team_members, testimonials, video_cards, video_full_width) are
   **not** page-builder layouts here.
@@ -113,11 +113,11 @@ wp-content/themes/mrmastertheme/
 4. CSS uses `:has()` selectors on hidden data-attribute `<span>`s to apply styles.
 
 ### Available Layouts
-16 layouts — see the table and per-module schemas in `CLAUDE.md`:
+21 layouts — see the table and per-module schemas in `CLAUDE.md`:
 `standard_content`, `callout`, `background_start`, `background_stop`, `toggles`, `cards`,
 `cards_links`, `cards_images_hover_effect`, `slider_curved_top`, `slider_blog`,
 `full_width_card_icons`, `full_width_two_columns`, `history_timeline`, `locations`, `rates_list`,
-`table`.
+`table`, `reviews`, `video_testimonial`, `cards_media`, `icon_list`, `loan_calculator`.
 
 > `modules.php` also branches on `stats_list` (template `stats-list/`), but `stats_list` is
 > **not** an available ACF layout — treat it as a dead/legacy branch. The template dirs `slider/`,

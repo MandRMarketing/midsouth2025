@@ -1,0 +1,164 @@
+.cards-media {
+    .cards-media__grid {
+        display: grid;
+        gap: 32px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        &[data-columns='two'] {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        &[data-columns='three'] {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        &[data-columns='four'] {
+            grid-template-columns: repeat(4, 1fr);
+
+            @media screen and (max-width: $breakpoint_laptop_small) {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media screen and (max-width: $breakpoint_before_tablet) {
+
+            &[data-columns='two'],
+            &[data-columns='three'],
+            &[data-columns='four'] {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    }
+
+    // Staggered: image cards span one extra row, so alternating image & icon cards line up at the top & bottom only.
+    // Expects 6 cards, in this order: image, icon, image, icon, image, icon.
+    @media screen and (min-width: $breakpoint_before_tablet) {
+        .cards-media__grid[data-columns='three'][data-staggered='true'] {
+            grid-template-rows: minmax(380px, auto) minmax(58px, auto) minmax(380px, auto);
+
+            .media-card {
+                &:nth-child(1) {
+                    grid-area: 1 / 1 / span 2;
+                }
+
+                &:nth-child(2) {
+                    grid-area: 1 / 2;
+                }
+
+                &:nth-child(3) {
+                    grid-area: 1 / 3 / span 2;
+                }
+
+                &:nth-child(4) {
+                    grid-area: 3 / 1;
+                }
+
+                &:nth-child(5) {
+                    grid-area: 2 / 2 / span 2;
+                }
+
+                &:nth-child(6) {
+                    grid-area: 3 / 3;
+                }
+            }
+        }
+
+        .cards-media__grid[data-columns='two'] .media-card--icon {
+            min-height: 400px;
+        }
+    }
+
+    .media-card {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        padding: 0;
+        background-color: $color_white;
+        border: 1px solid #0b0b0b26;
+
+        &:before {
+            display: none;
+        }
+
+        &__image {
+            display: block;
+            width: 100%;
+            height: 233px;
+            margin: 0;
+            object-fit: cover;
+
+            @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+                height: 200px;
+            }
+        }
+
+        &__content {
+            flex-grow: 1;
+            padding: 32px;
+            font-size: 18px;
+            line-height: 1.5;
+
+            @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+                padding: 24px;
+                font-size: 16px;
+            }
+
+            h3 {
+                margin-top: 0;
+                line-height: 1.25;
+
+                @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+                    font-size: 24px;
+                }
+
+                +p {
+                    margin-top: 12px;
+                }
+            }
+        }
+
+        &--icon .media-card__content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        &__icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 0 24px;
+            object-fit: contain;
+            object-position: left center;
+        }
+
+        p.media-card__eyebrow {
+            color: $color_red;
+            font-size: 16px;
+            font-weight: 600;
+
+            +h3 {
+                margin-top: 8px;
+            }
+        }
+    }
+
+    [data-image-position='bottom'] .media-card {
+        background-color: #f2f2f2;
+
+        .media-card__image {
+            order: 2;
+            height: 253px;
+
+            @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+                height: 200px;
+            }
+        }
+
+        .media-card__content {
+            padding: 24px;
+        }
+    }
+}

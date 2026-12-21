@@ -6,7 +6,7 @@
  *              so bots can no longer reach the login or password-reset forms at the default addresses.
  * Version:     1.0.0
  *
- * Login URL:     home_url( MANDR_LOGIN_SLUG ), e.g. https://www.midsouthfcu.org/msfcu-staff-login/
+ * Login URL:     home_url( MANDR_LOGIN_SLUG ), e.g. https://www.midsouthfcu.org/gotologin/
  * Change it:     define( 'MANDR_LOGIN_SLUG', 'something-else' ); in wp-config.php (letters, digits, dashes, 4+ chars).
  * Emergency off: define( 'MANDR_LOGIN_SLUG', '' ); in wp-config.php, or delete this file.
  * WP-CLI and cron are never affected.
@@ -15,7 +15,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'MANDR_LOGIN_SLUG' ) ) {
-	define( 'MANDR_LOGIN_SLUG', 'msfcu-staff-login' );
+	define( 'MANDR_LOGIN_SLUG', 'gotologin' );
 }
 
 /** The configured slug, or '' when the feature is off or the value is unusable. */

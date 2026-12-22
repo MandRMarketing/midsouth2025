@@ -21,7 +21,6 @@ $commit = in_array('commit', $args ?? [], true);
 
 //placeholder values that have to be replaced before launch (see open-questions.md)
 $form_recipient = 'landing-page-placeholder@example.com';
-$temporary_video = 'https://www.youtube.com/watch?v=SgmNxE9lWcY';
 
 $jotform_script = '<script type="text/javascript" src="https://form.jotform.com/jsform/260716264091051"></script>';
 $dealer_pdf_id = 10435;
@@ -245,8 +244,8 @@ $reviews = function ($heading, $items) use ($common, $intro) {
         return ['name' => $item[0], 'review' => '“' . $item[1] . '”'];
     }, $items)] + $common();
 };
-$video = function ($poster, $quote, $name) use ($common, $temporary_video) {
-    return ['acf_fc_layout' => 'video_testimonial', 'video_link' => $temporary_video, 'poster_image' => $poster, 'quote' => $quote, 'name' => $name] + $common('', 'lp-dots', '', 'standard', 'none');
+$video = function ($youtube_id, $poster, $quote, $name) use ($common) {
+    return ['acf_fc_layout' => 'video_testimonial', 'video_link' => "https://www.youtube.com/watch?v=$youtube_id", 'poster_image' => $poster, 'quote' => $quote, 'name' => $name] + $common('', 'lp-dots', '', 'standard', 'none');
 };
 //$cards: [heading, copy, media type, image ID, eyebrow]
 $cards = function ($intro_content, $items, $columns, $settings, $extra = []) {
@@ -380,7 +379,7 @@ $pages['auto-loans'] = [
             ['Lauren S.', 'Janet Malin at the loan center was amazing. She got me a wonderful deal and interest rate!! She was very informative and talked me through the process. I love MidSouth for financing cars anyways, two cars with them and they have just been perfect!'],
             ['Jody V.', 'My daughter moved to Georgia in September. She was leasing her car and planned to buy it when the lease ended. A co-worker suggested she join MidSouth. She walked in today and was approved for the loan. They handled all the paperwork. Much easier than working through the dealer.'],
         ]),
-        $video($img('lp-poster-donna.jpg'), '<p>“That’s the benefit of being a MidSouth member—<strong>I get lower interest rates, great customer service, and a relationship with everyone at my branch.”</strong></p>', 'Donna B.'),
+        $video('M1hr2VIgXd0', $img('lp-poster-donna.jpg'), '<p>“That’s the benefit of being a MidSouth member—<strong>I get lower interest rates, great customer service, and a relationship with everyone at my branch.”</strong></p>', 'Donna B.'),
         $table(
             $intro("Today's Auto Loan Rates", "Whether you're buying new or used, MidSouth offers the same low rates on every term up to 60 months. Compare them to your bank's or dealer's offer before you sign."),
             ['Term' => $auto_terms, 'APR¹ as low as' => $auto_rates],
@@ -491,7 +490,7 @@ $pages['personal-loans'] = [
             ['Tina S.', "Always waited on in a friendly yet professional manner by a staff of dedicated, knowledgeable experts in the world of finance. In today's society, it is very satisfying to feel that my money is in the hands of competent people who have my total trust."],
             ['Nikki T.', 'It feels really good to do business with an organization that is focused on the customer and the customer’s needs. I have been doing business with MSFCU since I moved to Georgia in 2010 and I will never switch.'],
         ]),
-        $video($img('lp-poster-eric.jpg'), '<p>“I love MidSouth because of their customer service and their courtesy. <strong>How they treat their members is fantastic.”</strong></p>', 'Eric R.'),
+        $video('iofr2XsraMI', $img('lp-poster-eric.jpg'), '<p>“I love MidSouth because of their customer service and their courtesy. <strong>How they treat their members is fantastic.”</strong></p>', 'Eric R.'),
         $cards(
             $intro('Find the Personal Loan That Fits Your Needs', 'Whether you need cash for an unexpected expense, need help with a planned purchase, or want to build your credit, MidSouth has a personal loan option for you.'),
             [
@@ -615,7 +614,7 @@ $pages['auto-refinance'] = [
             ['Nicole M.', 'Nice staff and really help get things done. Financed my car, no problems. And it is a collectable car, so some banks go 3 years on older cars. [MidSouth] helped me, and I have a 5-year loan. I was in and out in about 15 minutes. Thanks MidSouth!'],
             ['Belinda M.', 'I’ve been a customer for over 30+ years! I’m very happy with banking here! I’ve joined other banks &amp; tried to get a car loan &amp; was denied, not even refinancing the car I was driving! MidSouth came through for me!'],
         ]),
-        $video($img('lp-poster-ashley.jpg'), '<p><strong>“I knew MidSouth was where I wanted to be</strong> because I wanted to be at a credit union where I was more than just a number.”</p>', 'Ashley R.'),
+        $video('HxMKuL_eWwY', $img('lp-poster-ashley.jpg'), '<p><strong>“I knew MidSouth was where I wanted to be</strong> because I wanted to be at a credit union where I was more than just a number.”</p>', 'Ashley R.'),
         $cards(
             $intro('Is Your Car Loan Still the Right Fit?', "The loan you signed with your bank or dealer doesn't have to be the loan you stick with. Refinancing with MidSouth could lower your monthly payment, putting money back in your pocket."),
             [

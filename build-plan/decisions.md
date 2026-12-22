@@ -5,7 +5,7 @@
 - The client's Ziflow edits are ignored.
 - The message form uses a placeholder recipient.
 - Dealer names are plain text, with a button to the participating dealerships PDF.
-- Temporary video links; real videos are uploaded later.
+- Final videos supplied by Logan 2026-12-22: Donna B. (auto), Eric R. (personal), Ashley R. (refinance).
 - Footer "Disclosures" goes to the page's own disclosures section. "Terms of Service" is removed.
 - The `thefontzone.com` script is left off these pages.
 

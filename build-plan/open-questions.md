@@ -7,9 +7,8 @@
 4. Refinance "Tight Payments" uses footnote 2; it may need to be 4.
 5. Final URLs (Drew Parks).
 6. Message form recipient.
-7. Final videos: all three pages use the same temporary one.
-8. JotForm tracking needs one real test submission, then a GTM trigger on `loan_application_submitted`.
-9. Message form needs a full test on a domain the reCAPTCHA keys accept.
+7. JotForm tracking needs one real test submission, then a GTM trigger on `loan_application_submitted`.
+8. Message form needs a full test on a domain the reCAPTCHA keys accept.
 
 ## Smaller content points
 - Figma leaves "Educational costs" off the personal loan list; the copy doc has it. Built to Figma.

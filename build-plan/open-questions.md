@@ -16,9 +16,8 @@ Grouped by the page each issue is on. Temporary URLs: Auto Loans `/lp/auto-loans
 ### All three pages
 3. **Rates:** client to confirm the rates on each page.
 4. **Final URLs** (Drew Parks).
-5. **Message form recipient:** currently a placeholder, on the live site too. Until it is set, messages are only saved in Gravity Forms entries.
-6. **Message form:** needs a full test on a domain the reCAPTCHA keys accept.
-7. **JotForm tracking:** needs one real test submission, then a GTM trigger on `loan_application_submitted`.
+5. **Message form:** needs a full test on a domain the reCAPTCHA keys accept.
+6. **JotForm tracking:** needs one real test submission, then a GTM trigger on `loan_application_submitted`.
 
 ## Smaller content points
 

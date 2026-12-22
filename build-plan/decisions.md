@@ -3,7 +3,7 @@
 ## Loan landing pages (2026-12-21, Logan)
 - Temporary URLs `/lp/auto-loans/`, `/lp/personal-loans/`, `/lp/auto-refinance/`, set to noindex. Final URLs come later.
 - The client's Ziflow edits are ignored.
-- The message form uses a placeholder recipient.
+- On production, the message form goes to the same address as the site's Contact Form (Logan, 2026-12-22). Local keeps a placeholder.
 - Dealer names are plain text, with a button to the participating dealerships PDF.
 - Final videos supplied by Logan 2026-12-22: Donna B. (auto), Eric R. (personal), Ashley R. (refinance).
 - Footer "Disclosures" goes to the page's own disclosures section. "Terms of Service" is removed.

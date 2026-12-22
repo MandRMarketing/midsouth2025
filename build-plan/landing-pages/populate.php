@@ -20,8 +20,8 @@ if ($live ? $host !== 'www.midsouthfcu.org' : substr($host, -6) !== '.local') {
 
 $commit = in_array('commit', $args ?? [], true);
 
-//placeholder values that have to be replaced before launch (see open-questions.md)
-$form_recipient = 'landing-page-placeholder@example.com';
+//same recipient as the site's Contact Form on production; a placeholder everywhere else
+$form_recipient = $live ? 'moreinformation@midsouthfcu.org' : 'landing-page-placeholder@example.com';
 
 $jotform_script = '<script type="text/javascript" src="https://form.jotform.com/jsform/260716264091051"></script>';
 $dealer_pdf_id = 10435;

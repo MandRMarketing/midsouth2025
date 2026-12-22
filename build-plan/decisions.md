@@ -24,5 +24,6 @@
 - The calculator's tax rate field shows "%", not Figma's "#". The phone field keeps its "(999) 999-9999" hint.
 - Not in Figma: the disclosures section, the dealerships PDF button, and the emergency message bar.
 - Phones: the only mobile design is a hidden, older frame of the auto page. Its heading sizes, card padding and footer layout are used. Its 14px body text and 12px footer links are kept larger for readability (table cells are 14px), and the dealer list stays visible (the frame shows only the button; Logan confirmed keeping the list, 2026-12-22).
-- Above 1440px (not in Figma), content grows to 1600px so the side margins stay smaller (Logan, 2026-12-22). Set by `--lp-content` in `_landing-page.scss`. Tables, calculators, forms and centered text keep their design widths.
+- Above 1440px (not in Figma), content grows to 1600px so the side margins stay smaller (Logan, 2026-12-22). Set by `--lp-content` in `_landing-page.scss`. Tables, the message form and centered text keep their design widths.
 - The loan application form is as wide as on the main site's `/loan-application/` page, not Figma's 768px (Logan, 2026-12-22). Its heading and intro keep the design's width.
+- The calculator's fields line up with the loan application's visible fields (1172px at 1440), not Figma's 768px (Logan, 2026-12-22). Phones are unchanged.

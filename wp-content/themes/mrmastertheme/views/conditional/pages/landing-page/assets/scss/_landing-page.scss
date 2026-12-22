@@ -144,6 +144,26 @@ body.page-category-landing-page {
         }
     }
 
+    //the calculator's fields line up with the fields in the loan application, which JotForm insets 22px & caps at 1172px
+    #calculator {
+        > .container {
+            max-width: none;
+
+            @media screen and (min-width: $breakpoint_before_mobile_large) {
+                padding-left: calc(5% + 22px);
+                padding-right: calc(5% + 22px);
+            }
+        }
+
+        .loan-calculator__form {
+            max-width: calc(#{$global_container_width_standard} - 44px);
+
+            @media screen and (max-width: $breakpoint_laptop_large) {
+                max-width: 1172px;
+            }
+        }
+    }
+
     //the refinance page's rates sit closer to the text above & the button below
     .lp-compact {
         .intro-content {

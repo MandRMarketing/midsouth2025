@@ -90,12 +90,16 @@
             display: block;
             width: calc(100% + 2px);
             max-width: none;
-            height: 233px;
+            height: auto;
+            min-height: 233px;
+            aspect-ratio: 405 / 233;
             margin: -1px -1px 0; //covers the card's border
             object-fit: cover;
 
             @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
                 height: 200px;
+                min-height: 0;
+                aspect-ratio: auto;
             }
         }
 
@@ -158,11 +162,14 @@
 
         .media-card__image {
             order: 2;
-            height: 253px;
+            min-height: 253px;
+            aspect-ratio: 405 / 253;
             margin: 0 -1px -1px;
 
             @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
                 height: 208px;
+                min-height: 0;
+                aspect-ratio: auto;
             }
         }
 
@@ -189,7 +196,8 @@
             min-height: 540px;
 
             .media-card__image {
-                height: 270px;
+                min-height: 270px;
+                aspect-ratio: 405 / 270;
             }
         }
     }

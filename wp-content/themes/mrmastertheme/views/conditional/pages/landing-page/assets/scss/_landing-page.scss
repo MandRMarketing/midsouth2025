@@ -1,5 +1,6 @@
 //Everything here only applies to pages in the "Landing Page" page category, so the rest of the site keeps its own type scale & spacing.
 body.page-category-landing-page {
+    --lp-content: 1600px; //the design is 1440px wide with 1280px of content; this is how far the content grows on wider screens
     --lp-gutter: 80px;
     --lp-section: 112px;
 
@@ -44,7 +45,7 @@ body.page-category-landing-page {
     //container widths
     .container:has(> span.container-settings) {
         width: 100%;
-        max-width: calc(1280px + 2 * var(--lp-gutter));
+        max-width: calc(var(--lp-content) + 2 * var(--lp-gutter));
         padding-left: var(--lp-gutter);
         padding-right: var(--lp-gutter);
     }
@@ -56,7 +57,7 @@ body.page-category-landing-page {
     //same widths for the Standard Content module, which sets them on each row
     .standard-content .content-row:has(> span.row-settings) .columns {
         width: 100%;
-        max-width: calc(1280px + 2 * var(--lp-gutter));
+        max-width: calc(var(--lp-content) + 2 * var(--lp-gutter));
         padding-left: var(--lp-gutter);
         padding-right: var(--lp-gutter);
     }

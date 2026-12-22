@@ -28,7 +28,7 @@
         position: relative;
         z-index: 1;
         width: 100%;
-        max-width: calc(1280px + 2 * var(--lp-gutter));
+        max-width: calc(var(--lp-content) + 2 * var(--lp-gutter));
         margin: 0 auto;
         padding: 64px var(--lp-gutter);
     }

@@ -4,7 +4,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 32px;
-        max-width: 1440px;
+        max-width: calc(var(--lp-content) + 160px); //lines the logo up with the design's position
         min-height: 119px;
         margin: 0 auto;
         padding: 14px 64px;

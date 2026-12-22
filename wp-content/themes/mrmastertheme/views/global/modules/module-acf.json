@@ -2119,6 +2119,11 @@
           "type": "text"
         },
         {
+          "label": "Intro Content",
+          "name": "intro_content",
+          "type": "wysiwyg"
+        },
+        {
           "label": "Columns",
           "name": "columns",
           "type": "repeater",
@@ -2139,6 +2144,145 @@
                   "type": "text"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "label": "Outro Content",
+          "name": "outro_content",
+          "type": "wysiwyg"
+        },
+        {
+          "label": "Settings",
+          "name": "",
+          "type": "tab"
+        },
+        {
+          "label": "Tag Type",
+          "name": "tag_type",
+          "type": "select"
+        },
+        {
+          "label": "Container Width",
+          "name": "container_width",
+          "type": "select"
+        },
+        {
+          "label": "Unique Identifiers",
+          "name": "unique_identifiers",
+          "type": "group",
+          "sub_fields": [
+            {
+              "label": "ID",
+              "name": "id",
+              "type": "text"
+            },
+            {
+              "label": "Class Names",
+              "name": "class_names",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "label": "Padding",
+          "name": "padding",
+          "type": "group",
+          "sub_fields": [
+            {
+              "label": "Top Padding (Desktop)",
+              "name": "top_padding_desktop",
+              "type": "select"
+            },
+            {
+              "label": "Top Padding (Mobile)",
+              "name": "top_padding_mobile",
+              "type": "select"
+            },
+            {
+              "label": "Bottom Padding (Desktop)",
+              "name": "bottom_padding_desktop",
+              "type": "select"
+            },
+            {
+              "label": "Bottom Padding (Mobile)",
+              "name": "bottom_padding_mobile",
+              "type": "select"
+            }
+          ]
+        },
+        {
+          "label": "Highlighted Column",
+          "name": "highlighted_column",
+          "type": "select"
+        },
+        {
+          "label": "Background",
+          "name": "background",
+          "type": "group",
+          "sub_fields": [
+            {
+              "label": "Background Type",
+              "name": "background_type",
+              "type": "select"
+            },
+            {
+              "label": "Background Color",
+              "name": "background_color",
+              "type": "color_picker"
+            },
+            {
+              "label": "Background Image",
+              "name": "background_image",
+              "type": "image"
+            },
+            {
+              "label": "Background Image Position",
+              "name": "background_image_position",
+              "type": "select"
+            },
+            {
+              "label": "Include Overlay?",
+              "name": "include_overlay",
+              "type": "true_false"
+            },
+            {
+              "label": "Overlay Color",
+              "name": "overlay_color",
+              "type": "color_picker"
+            }
+          ]
+        }
+      ]
+    },
+    "layout_c847c2d44b187": {
+      "label": "Reviews",
+      "name": "reviews",
+      "sub_fields": [
+        {
+          "label": "Content",
+          "name": "",
+          "type": "tab"
+        },
+        {
+          "label": "Intro Content",
+          "name": "intro_content",
+          "type": "wysiwyg"
+        },
+        {
+          "label": "Reviews",
+          "name": "reviews",
+          "type": "repeater",
+          "sub_fields": [
+            {
+              "label": "Review",
+              "name": "review",
+              "type": "textarea"
+            },
+            {
+              "label": "Name",
+              "name": "name",
+              "type": "text"
             }
           ]
         },
@@ -2198,6 +2342,595 @@
               "label": "Bottom Padding (Mobile)",
               "name": "bottom_padding_mobile",
               "type": "select"
+            }
+          ]
+        },
+        {
+          "label": "Background",
+          "name": "background",
+          "type": "group",
+          "sub_fields": [
+            {
+              "label": "Background Type",
+              "name": "background_type",
+              "type": "select"
+            },
+            {
+              "label": "Background Color",
+              "name": "background_color",
+              "type": "color_picker"
+            },
+            {
+              "label": "Background Image",
+              "name": "background_image",
+              "type": "image"
+            },
+            {
+              "label": "Background Image Position",
+              "name": "background_image_position",
+              "type": "select"
+            },
+            {
+              "label": "Include Overlay?",
+              "name": "include_overlay",
+              "type": "true_false"
+            },
+            {
+              "label": "Overlay Color",
+              "name": "overlay_color",
+              "type": "color_picker"
+            }
+          ]
+        }
+      ]
+    },
+    "layout_19a8595920fce": {
+      "label": "Video Testimonial",
+      "name": "video_testimonial",
+      "sub_fields": [
+        {
+          "label": "Content",
+          "name": "",
+          "type": "tab"
+        },
+        {
+          "label": "Video Link",
+          "name": "video_link",
+          "type": "text"
+        },
+        {
+          "label": "Poster Image",
+          "name": "poster_image",
+          "type": "image"
+        },
+        {
+          "label": "Quote",
+          "name": "quote",
+          "type": "wysiwyg"
+        },
+        {
+          "label": "Name",
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "label": "Settings",
+          "name": "",
+          "type": "tab"
+        },
+        {
+          "label": "Tag Type",
+          "name": "tag_type",
+          "type": "select"
+        },
+        {
+          "label": "Container Width",
+          "name": "container_width",
+          "type": "select"
+        },
+        {
+          "label": "Unique Identifiers",
+          "name": "unique_identifiers",
+          "type": "group",
+          "sub_fields": [
+            {
+              "label": "ID",
+              "name": "id",
+              "type": "text"
+            },
+            {
+              "label": "Class Names",
+              "name": "class_names",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "label": "Padding",
+          "name": "padding",
+          "type": "group",
+          "sub_fields": [
+            {
+              "label": "Top Padding (Desktop)",
+              "name": "top_padding_desktop",
+              "type": "select"
+            },
+            {
+              "label": "Top Padding (Mobile)",
+              "name": "top_padding_mobile",
+              "type": "select"
+            },
+            {
+              "label": "Bottom Padding (Desktop)",
+              "name": "bottom_padding_desktop",
+              "type": "select"
+            },
+            {
+              "label": "Bottom Padding (Mobile)",
+              "name": "bottom_padding_mobile",
+              "type": "select"
+            }
+          ]
+        },
+        {
+          "label": "Background",
+          "name": "background",
+          "type": "group",
+          "sub_fields": [
+            {
+              "label": "Background Type",
+              "name": "background_type",
+              "type": "select"
+            },
+            {
+              "label": "Background Color",
+              "name": "background_color",
+              "type": "color_picker"
+            },
+            {
+              "label": "Background Image",
+              "name": "background_image",
+              "type": "image"
+            },
+            {
+              "label": "Background Image Position",
+              "name": "background_image_position",
+              "type": "select"
+            },
+            {
+              "label": "Include Overlay?",
+              "name": "include_overlay",
+              "type": "true_false"
+            },
+            {
+              "label": "Overlay Color",
+              "name": "overlay_color",
+              "type": "color_picker"
+            }
+          ]
+        }
+      ]
+    },
+    "layout_db67ae7051b86": {
+      "label": "Cards: Image or Icon",
+      "name": "cards_media",
+      "sub_fields": [
+        {
+          "label": "Content",
+          "name": "",
+          "type": "tab"
+        },
+        {
+          "label": "Intro Content",
+          "name": "intro_content",
+          "type": "wysiwyg"
+        },
+        {
+          "label": "Cards",
+          "name": "cards",
+          "type": "repeater",
+          "sub_fields": [
+            {
+              "label": "Media",
+              "name": "media_type",
+              "type": "select"
+            },
+            {
+              "label": "Image / Icon",
+              "name": "image",
+              "type": "image"
+            },
+            {
+              "label": "Eyebrow",
+              "name": "eyebrow",
+              "type": "text"
+            },
+            {
+              "label": "Content",
+              "name": "content",
+              "type": "wysiwyg"
+            }
+          ]
+        },
+        {
+          "label": "Outro Content",
+          "name": "outro_content",
+          "type": "wysiwyg"
+        },
+        {
+          "label": "Settings",
+          "name": "",
+          "type": "tab"
+        },
+        {
+          "label": "Tag Type",
+          "name": "tag_type",
+          "type": "select"
+        },
+        {
+          "label": "Container Width",
+          "name": "container_width",
+          "type": "select"
+        },
+        {
+          "label": "Column Count",
+          "name": "column_count",
+          "type": "select"
+        },
+        {
+          "label": "Image Position",
+          "name": "image_position",
+          "type": "select"
+        },
+        {
+          "label": "Staggered Layout",
+          "name": "staggered",
+          "type": "true_false"
+        },
+        {
+          "label": "Unique Identifiers",
+          "name": "unique_identifiers",
+          "type": "group",
+          "sub_fields": [
+            {
+              "label": "ID",
+              "name": "id",
+              "type": "text"
+            },
+            {
+              "label": "Class Names",
+              "name": "class_names",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "label": "Padding",
+          "name": "padding",
+          "type": "group",
+          "sub_fields": [
+            {
+              "label": "Top Padding (Desktop)",
+              "name": "top_padding_desktop",
+              "type": "select"
+            },
+            {
+              "label": "Top Padding (Mobile)",
+              "name": "top_padding_mobile",
+              "type": "select"
+            },
+            {
+              "label": "Bottom Padding (Desktop)",
+              "name": "bottom_padding_desktop",
+              "type": "select"
+            },
+            {
+              "label": "Bottom Padding (Mobile)",
+              "name": "bottom_padding_mobile",
+              "type": "select"
+            }
+          ]
+        },
+        {
+          "label": "Background",
+          "name": "background",
+          "type": "group",
+          "sub_fields": [
+            {
+              "label": "Background Type",
+              "name": "background_type",
+              "type": "select"
+            },
+            {
+              "label": "Background Color",
+              "name": "background_color",
+              "type": "color_picker"
+            },
+            {
+              "label": "Background Image",
+              "name": "background_image",
+              "type": "image"
+            },
+            {
+              "label": "Background Image Position",
+              "name": "background_image_position",
+              "type": "select"
+            },
+            {
+              "label": "Include Overlay?",
+              "name": "include_overlay",
+              "type": "true_false"
+            },
+            {
+              "label": "Overlay Color",
+              "name": "overlay_color",
+              "type": "color_picker"
+            }
+          ]
+        }
+      ]
+    },
+    "layout_e4ee85b0c3def": {
+      "label": "Icon List with Image",
+      "name": "icon_list",
+      "sub_fields": [
+        {
+          "label": "Content",
+          "name": "",
+          "type": "tab"
+        },
+        {
+          "label": "Content",
+          "name": "content",
+          "type": "wysiwyg"
+        },
+        {
+          "label": "Items",
+          "name": "items",
+          "type": "repeater",
+          "sub_fields": [
+            {
+              "label": "Icon",
+              "name": "icon",
+              "type": "image"
+            },
+            {
+              "label": "Text",
+              "name": "text",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "label": "Image",
+          "name": "image",
+          "type": "image"
+        },
+        {
+          "label": "Settings",
+          "name": "",
+          "type": "tab"
+        },
+        {
+          "label": "Tag Type",
+          "name": "tag_type",
+          "type": "select"
+        },
+        {
+          "label": "Container Width",
+          "name": "container_width",
+          "type": "select"
+        },
+        {
+          "label": "Image Position",
+          "name": "image_position",
+          "type": "select"
+        },
+        {
+          "label": "Unique Identifiers",
+          "name": "unique_identifiers",
+          "type": "group",
+          "sub_fields": [
+            {
+              "label": "ID",
+              "name": "id",
+              "type": "text"
+            },
+            {
+              "label": "Class Names",
+              "name": "class_names",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "label": "Padding",
+          "name": "padding",
+          "type": "group",
+          "sub_fields": [
+            {
+              "label": "Top Padding (Desktop)",
+              "name": "top_padding_desktop",
+              "type": "select"
+            },
+            {
+              "label": "Top Padding (Mobile)",
+              "name": "top_padding_mobile",
+              "type": "select"
+            },
+            {
+              "label": "Bottom Padding (Desktop)",
+              "name": "bottom_padding_desktop",
+              "type": "select"
+            },
+            {
+              "label": "Bottom Padding (Mobile)",
+              "name": "bottom_padding_mobile",
+              "type": "select"
+            }
+          ]
+        },
+        {
+          "label": "Background",
+          "name": "background",
+          "type": "group",
+          "sub_fields": [
+            {
+              "label": "Background Type",
+              "name": "background_type",
+              "type": "select"
+            },
+            {
+              "label": "Background Color",
+              "name": "background_color",
+              "type": "color_picker"
+            },
+            {
+              "label": "Background Image",
+              "name": "background_image",
+              "type": "image"
+            },
+            {
+              "label": "Background Image Position",
+              "name": "background_image_position",
+              "type": "select"
+            },
+            {
+              "label": "Include Overlay?",
+              "name": "include_overlay",
+              "type": "true_false"
+            },
+            {
+              "label": "Overlay Color",
+              "name": "overlay_color",
+              "type": "color_picker"
+            }
+          ]
+        }
+      ]
+    },
+    "layout_b12163781c4bc": {
+      "label": "Loan Calculator",
+      "name": "loan_calculator",
+      "sub_fields": [
+        {
+          "label": "Content",
+          "name": "",
+          "type": "tab"
+        },
+        {
+          "label": "Calculator",
+          "name": "calculator_type",
+          "type": "select"
+        },
+        {
+          "label": "Intro Content",
+          "name": "intro_content",
+          "type": "wysiwyg"
+        },
+        {
+          "label": "Disclaimer",
+          "name": "disclaimer",
+          "type": "textarea"
+        },
+        {
+          "label": "Outro Content",
+          "name": "outro_content",
+          "type": "wysiwyg"
+        },
+        {
+          "label": "Settings",
+          "name": "",
+          "type": "tab"
+        },
+        {
+          "label": "Tag Type",
+          "name": "tag_type",
+          "type": "select"
+        },
+        {
+          "label": "Container Width",
+          "name": "container_width",
+          "type": "select"
+        },
+        {
+          "label": "Unique Identifiers",
+          "name": "unique_identifiers",
+          "type": "group",
+          "sub_fields": [
+            {
+              "label": "ID",
+              "name": "id",
+              "type": "text"
+            },
+            {
+              "label": "Class Names",
+              "name": "class_names",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "label": "Padding",
+          "name": "padding",
+          "type": "group",
+          "sub_fields": [
+            {
+              "label": "Top Padding (Desktop)",
+              "name": "top_padding_desktop",
+              "type": "select"
+            },
+            {
+              "label": "Top Padding (Mobile)",
+              "name": "top_padding_mobile",
+              "type": "select"
+            },
+            {
+              "label": "Bottom Padding (Desktop)",
+              "name": "bottom_padding_desktop",
+              "type": "select"
+            },
+            {
+              "label": "Bottom Padding (Mobile)",
+              "name": "bottom_padding_mobile",
+              "type": "select"
+            }
+          ]
+        },
+        {
+          "label": "Background",
+          "name": "background",
+          "type": "group",
+          "sub_fields": [
+            {
+              "label": "Background Type",
+              "name": "background_type",
+              "type": "select"
+            },
+            {
+              "label": "Background Color",
+              "name": "background_color",
+              "type": "color_picker"
+            },
+            {
+              "label": "Background Image",
+              "name": "background_image",
+              "type": "image"
+            },
+            {
+              "label": "Background Image Position",
+              "name": "background_image_position",
+              "type": "select"
+            },
+            {
+              "label": "Include Overlay?",
+              "name": "include_overlay",
+              "type": "true_false"
+            },
+            {
+              "label": "Overlay Color",
+              "name": "overlay_color",
+              "type": "color_picker"
             }
           ]
         }

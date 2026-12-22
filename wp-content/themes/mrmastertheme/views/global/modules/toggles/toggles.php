@@ -1,6 +1,7 @@
 <?php
-$section_id = get_sub_field('section_id');
-$section_classes = get_sub_field('section_classes');
+$unique_identifiers = get_sub_field('unique_identifiers');
+$section_id = $unique_identifiers['id'] ?? '';
+$section_classes = $unique_identifiers['class_names'] ?? '';
 $toggles = get_sub_field('toggles'); // repeater
 $module_title = get_sub_field('module_title');
 $container_width = get_sub_field('container_width');

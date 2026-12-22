@@ -22,6 +22,26 @@ if (have_rows('modules', $ID)) :
         elseif (get_row_layout() == 'background_stop') :
             get_template_part('views/global/modules/background-stop/background-stop');
 
+        //Reviews
+        elseif (get_row_layout() == 'reviews') :
+            get_template_part('views/global/modules/reviews/reviews');
+
+        //Video Testimonial
+        elseif (get_row_layout() == 'video_testimonial') :
+            get_template_part('views/global/modules/video-testimonial/video-testimonial');
+
+        //Cards - Image or Icon
+        elseif (get_row_layout() == 'cards_media') :
+            get_template_part('views/global/modules/cards-media/cards-media');
+
+        //Icon List with Image
+        elseif (get_row_layout() == 'icon_list') :
+            get_template_part('views/global/modules/icon-list/icon-list');
+
+        //Loan Calculator
+        elseif (get_row_layout() == 'loan_calculator') :
+            get_template_part('views/global/modules/loan-calculator/loan-calculator');
+
         //Callout
         elseif (get_row_layout() == 'callout') :
             get_template_part('views/global/modules/callout/callout');

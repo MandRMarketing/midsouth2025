@@ -1,6 +1,9 @@
 <?php
     //This is the default page template
-    get_header();
+
+    //Landing pages use a slimmer header & footer than the rest of the site (header-landing.php & footer-landing.php)
+    $is_landing_page = has_term('landing-page', 'page_category');
+    get_header($is_landing_page ? 'landing' : null);
 ?>
 
 <main id="main" class="primary-content">
@@ -27,6 +30,12 @@
 
                         //homepage-specific modules:
                         get_template_part('views/conditional/pages/front-page/modules/modules');
+                    } elseif ($is_landing_page) {
+                        //landing page hero:
+                        get_template_part('views/conditional/pages/landing-page/hero/hero');
+
+                        //spit out all the individual page sections (modules)
+                        get_template_part('views/global/modules/modules');
                     } else {
                         //if it's not a page that has a unique identifier, i.e. it's just a standard page:
                         
@@ -50,5 +59,5 @@
 </main>
 
 <?php
-get_footer();
+get_footer($is_landing_page ? 'landing' : null);
 ?>

@@ -618,7 +618,7 @@ $pages['auto-refinance'] = [
         $cards(
             $intro('Is Your Car Loan Still the Right Fit?', "The loan you signed with your bank or dealer doesn't have to be the loan you stick with. Refinancing with MidSouth could lower your monthly payment, putting money back in your pocket."),
             [
-                ['Tight Payments', 'A new rate, a new term, or both could make your monthly budget easier to manage.²'],
+                ['Tight Payments', 'A new rate, a new term, or both could make your monthly budget easier to manage.⁴'],
                 ['Improved Credit', 'A stronger score since your purchase could qualify you for a better rate and a lower payment.'],
                 ['Bank or Dealer Financing', "Loans from banks, dealers, and automakers aren't always the lowest rate available to you."],
                 ['Change in Rates', "Today's rate may be lower than the one you originally agreed to, which could lower your monthly payment."],

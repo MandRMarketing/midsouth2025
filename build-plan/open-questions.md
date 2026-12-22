@@ -5,22 +5,20 @@ Grouped by the page each issue is on. Temporary URLs: Auto Loans `/lp/auto-loans
 ## Must be settled before go-live
 
 ### Auto Loans only
-1. **Rate claims conflict.** The rates intro says "the same low rates on every term up to 60 months" and the "Low Rates, New or Used" card says "3.75% APR on terms up to 60 months", but the rates table shows 4.10% for 37-60 months.
+1. **Rate claims conflict.** The rates intro says "the same low rates on every term up to 60 months" and the "Low Rates, New or Used" card says "3.75% APR on terms up to 60 months", but the rates table shows 4.10% for 37-60 months. Client to confirm which is right, and whether the 3.75% in the hero needs to change too (team, 2026-12-22).
 
 ### Personal Loans only
 - None. See the shared issues below.
 
 ### Auto Refinance only
 2. **"$102 a month" savings figure:** client to confirm.
-3. **"Tight Payments" card footnote:** it uses footnote 2 (the APR note); it may need to be 4 (extending the loan term).
 
 ### All three pages
-4. **Rates:** client to confirm the rates on each page.
-5. **Disclosure dates differ:** Auto Loans and Auto Refinance say December 14, 2026; Personal Loans says October 1, 2026.
-6. **Final URLs** (Drew Parks).
-7. **Message form recipient:** currently a placeholder.
-8. **Message form:** needs a full test on a domain the reCAPTCHA keys accept.
-9. **JotForm tracking:** needs one real test submission, then a GTM trigger on `loan_application_submitted`.
+3. **Rates:** client to confirm the rates on each page.
+4. **Final URLs** (Drew Parks).
+5. **Message form recipient:** currently a placeholder.
+6. **Message form:** needs a full test on a domain the reCAPTCHA keys accept.
+7. **JotForm tracking:** needs one real test submission, then a GTM trigger on `loan_application_submitted`.
 
 ## Smaller content points
 

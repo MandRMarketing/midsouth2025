@@ -8,6 +8,8 @@
 - Final videos supplied by Logan 2026-12-22: Donna B. (auto), Eric R. (personal), Ashley R. (refinance).
 - Footer "Disclosures" goes to the page's own disclosures section. "Terms of Service" is removed.
 - The `thefontzone.com` script is left off these pages.
+- Auto Refinance: the "Tight Payments" card points to footnote 4, about extending the loan term (team, 2026-12-22).
+- Disclosure dates stay as they are (Auto Loans and Auto Refinance December 14, 2026; Personal Loans October 1, 2026) unless the client asks for a change (team, 2026-12-22).
 
 ## Build choices (Claude)
 - The existing JotForm application is embedded. When JotForm reports a submission, the page pushes `loan_application_submitted` to the dataLayer.

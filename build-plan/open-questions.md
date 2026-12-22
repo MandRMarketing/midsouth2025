@@ -18,4 +18,3 @@
 - The footer company name differs from the design's.
 - Some icons are reused for unrelated items, as in Figma.
 - The loan application's fields don't match Figma (outlined white fields instead of grey ones without borders). They are styled in JotForm, which the page can't override.
-- On phones, should the dealer list be hidden and only the PDF button shown, as in the hidden mobile frame?

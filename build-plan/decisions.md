@@ -21,4 +21,4 @@
 - Eric's video still keeps its real proportions. Figma squashes it by about 9%.
 - The calculator's tax rate field shows "%", not Figma's "#". The phone field keeps its "(999) 999-9999" hint.
 - Not in Figma: the disclosures section, the dealerships PDF button, and the emergency message bar.
-- Phones: the only mobile design is a hidden, older frame of the auto page. Its heading sizes, card padding and footer layout are used. Its 14px body text and 12px footer links are kept larger for readability (table cells are 14px), and the dealer list stays visible (the frame shows only the button).
+- Phones: the only mobile design is a hidden, older frame of the auto page. Its heading sizes, card padding and footer layout are used. Its 14px body text and 12px footer links are kept larger for readability (table cells are 14px), and the dealer list stays visible (the frame shows only the button; Logan confirmed keeping the list, 2026-12-22).

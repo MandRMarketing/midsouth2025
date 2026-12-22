@@ -7,14 +7,15 @@
  *
  * Safe to run more than once: pages are matched by path, images by the _lp_asset meta key, & the form by its title.
  * It overwrites the landing pages' modules, so don't re-run it after someone has edited them in wp-admin.
- * Only runs on a .local site.
+ * Only runs on a .local site, or on production when "live" is passed as well ("live" alone is a dry run there).
  */
 
 if (!defined('WP_CLI') || !WP_CLI) exit;
 
 $host = (string) wp_parse_url(home_url(), PHP_URL_HOST);
-if (substr($host, -6) !== '.local') {
-    WP_CLI::error("This script only runs on a .local site. This one is $host.");
+$live = in_array('live', $args ?? [], true);
+if ($live ? $host !== 'www.midsouthfcu.org' : substr($host, -6) !== '.local') {
+    WP_CLI::error("This script only runs on a .local site, or on www.midsouthfcu.org with \"live\". This one is $host.");
 }
 
 $commit = in_array('commit', $args ?? [], true);
@@ -154,7 +155,7 @@ $form = [
             'name' => 'Default Confirmation',
             'isDefault' => true,
             'type' => 'message',
-            'message' => $thanks . '<p><a class="button" href="' . esc_url(home_url('/')) . '">Visit Website</a></p>',
+            'message' => $thanks . '<p><a class="button" href="' . esc_url(home_url('/', 'https')) . '">Visit Website</a></p>',
             'url' => '',
             'pageId' => '',
             'queryString' => '',
@@ -350,6 +351,7 @@ $dealers = [
 ];
 $dealer_pdf = wp_get_attachment_url($dealer_pdf_id);
 if (!$dealer_pdf) WP_CLI::error("Dealer PDF (attachment $dealer_pdf_id) not found");
+$dealer_pdf = set_url_scheme($dealer_pdf, 'https');
 
 $refinance_link = wp_make_link_relative(home_url('/lp/auto-refinance/'));
 
@@ -740,6 +742,9 @@ foreach ($pages as $slug => $page) {
     update_post_meta($id, '_tsf_title_no_blogname', 1);
     update_post_meta($id, '_genesis_description', $page['meta_description']);
     update_post_meta($id, '_genesis_noindex', 1);
+    //keep the pages out of the site's own search & the page category archive
+    update_post_meta($id, 'exclude_local_search', 1);
+    update_post_meta($id, 'exclude_from_archive', 1);
 
     //read it back
     $saved = array_column(get_field($modules_field_key, $id, false) ?: [], 'acf_fc_layout');

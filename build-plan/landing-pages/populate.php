@@ -625,7 +625,7 @@ $pages['auto-refinance'] = [
                 ['Change in Rates', "Today's rate may be lower than the one you originally agreed to, which could lower your monthly payment."],
             ],
             'four',
-            $common('', 'lp-corner-photo', '', 'standard', 'double', $img('lp-bg-family-car.webp')),
+            $common('', 'lp-corner-photo lp-corner-photo--refinance', '', 'standard', 'double', $img('lp-bg-family-car.webp')),
             ['outro_content' => $button('Start My Refinance')]
         ),
         $cards(
@@ -636,7 +636,7 @@ $pages['auto-refinance'] = [
                 ['We Pay Off Your Old Lender', 'Once your loan closes, MidSouth pays off your current lender and you start making payments to us. Set up autopay through digital banking so you never miss one.', 'image', $img('lp-step-payoff.jpg'), 'Step 3'],
             ],
             'three',
-            $common('', '', $dark_grey),
+            $common('', 'lp-tall-steps', $dark_grey),
             ['image_position' => 'bottom']
         ),
         $band($intro('Not a MidSouth Member Yet?', "Don’t worry! You'll open your MidSouth membership as part of the process. $counties") . $button('Start My Refinance')),
@@ -645,7 +645,7 @@ $pages['auto-refinance'] = [
             ['Term' => $auto_terms, 'APR² as low as' => $auto_rates],
             $button('Start My Refinance'),
             0,
-            $common('rates', '', $grey)
+            $common('rates', 'lp-compact', $grey)
         ),
         $calculator(
             'refinance',

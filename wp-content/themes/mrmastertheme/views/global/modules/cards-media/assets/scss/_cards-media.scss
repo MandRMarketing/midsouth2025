@@ -37,11 +37,13 @@
     // Expects 6 cards, in this order: image, icon, image, icon, image, icon.
     @media screen and (min-width: $breakpoint_before_tablet) {
         .cards-media__grid[data-columns='three'][data-staggered='true'] {
-            grid-template-rows: minmax(380px, auto) minmax(58px, auto) minmax(380px, auto);
+            //the 32px rows are the gaps between cards, which fall at a different height in each column
+            grid-template-rows: minmax(379px, auto) 32px minmax(21px, auto) 32px minmax(6px, auto) 32px minmax(379px, auto);
+            row-gap: 0;
 
             .media-card {
                 &:nth-child(1) {
-                    grid-area: 1 / 1 / span 2;
+                    grid-area: 1 / 1 / 6;
                 }
 
                 &:nth-child(2) {
@@ -49,25 +51,25 @@
                 }
 
                 &:nth-child(3) {
-                    grid-area: 1 / 3 / span 2;
+                    grid-area: 1 / 3 / 4;
                 }
 
                 &:nth-child(4) {
-                    grid-area: 3 / 1;
+                    grid-area: 7 / 1;
                 }
 
                 &:nth-child(5) {
-                    grid-area: 2 / 2 / span 2;
+                    grid-area: 3 / 2 / 8;
                 }
 
                 &:nth-child(6) {
-                    grid-area: 3 / 3;
+                    grid-area: 5 / 3 / 8;
                 }
             }
         }
 
         .cards-media__grid[data-columns='two'] .media-card--icon {
-            min-height: 400px;
+            min-height: 403px;
         }
     }
 
@@ -77,6 +79,7 @@
         margin: 0;
         padding: 0;
         background-color: $color_white;
+        background-clip: padding-box; //lets the section's color show through the border, as in the design
         border: 1px solid #0b0b0b26;
 
         &:before {
@@ -85,9 +88,10 @@
 
         &__image {
             display: block;
-            width: 100%;
+            width: calc(100% + 2px);
+            max-width: none;
             height: 233px;
-            margin: 0;
+            margin: -1px -1px 0; //covers the card's border
             object-fit: cover;
 
             @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
@@ -97,12 +101,12 @@
 
         &__content {
             flex-grow: 1;
-            padding: 32px;
+            padding: 31px; //32px with the border
             font-size: 18px;
             line-height: 1.5;
 
             @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
-                padding: 24px;
+                padding: 24px 19px;
                 font-size: 16px;
             }
 
@@ -111,11 +115,11 @@
                 line-height: 1.25;
 
                 @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
-                    font-size: 24px;
+                    font-size: 25px;
                 }
 
                 +p {
-                    margin-top: 12px;
+                    margin-top: 16px;
                 }
             }
         }
@@ -124,6 +128,10 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
+
+            h3 {
+                margin-right: -8px;
+            }
         }
 
         &__icon {
@@ -151,14 +159,38 @@
         .media-card__image {
             order: 2;
             height: 253px;
+            margin: 0 -1px -1px;
 
             @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
-                height: 200px;
+                height: 208px;
             }
         }
 
         .media-card__content {
-            padding: 24px;
+            padding: 23px;
+
+            @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+                padding: 19px 15px;
+            }
+
+            h3 + p {
+                margin-top: 8px;
+            }
+        }
+
+        @media screen and (min-width: $breakpoint_before_tablet) {
+            min-height: 505px;
+        }
+    }
+
+    //the refinance page's steps have more text, so the design makes the cards & photos taller
+    &.lp-tall-steps .media-card {
+        @media screen and (min-width: $breakpoint_before_tablet) {
+            min-height: 540px;
+
+            .media-card__image {
+                height: 270px;
+            }
         }
     }
 }

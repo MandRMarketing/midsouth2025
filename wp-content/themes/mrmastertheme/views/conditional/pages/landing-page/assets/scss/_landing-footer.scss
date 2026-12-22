@@ -32,8 +32,9 @@ footer.footer--landing {
             max-width: 480px;
             margin: 0;
             padding: 0;
-            font-size: 18px;
-            line-height: 1.4;
+            color: $color_black;
+            font-size: 16px;
+            line-height: 25px;
 
             &:before {
                 display: none;
@@ -41,11 +42,11 @@ footer.footer--landing {
 
             +li {
                 padding-left: 32px;
-                border-left: 1px solid #0b0b0b33;
+                border-left: 2px solid #d9d9d9;
             }
 
             > div {
-                max-width: 290px;
+                max-width: 303px;
             }
         }
 
@@ -56,6 +57,30 @@ footer.footer--landing {
             height: auto;
             max-height: 86px;
             margin: 0;
+        }
+
+        @media screen and (min-width: calc($breakpoint_tablet_medium_landscape + 1px)) {
+            display: grid;
+            grid-template-columns: 502fr 398fr 380fr;
+            gap: 0;
+
+            li {
+                max-width: none;
+                min-height: 98px;
+                gap: 30px;
+
+                +li {
+                    padding-left: clamp(24px, 4vw, 58px);
+                }
+
+                &:last-child {
+                    gap: 20px;
+
+                    > div {
+                        max-width: 140px;
+                    }
+                }
+            }
         }
 
         @media screen and (max-width: $breakpoint_tablet_medium_landscape) {
@@ -74,6 +99,26 @@ footer.footer--landing {
                 }
             }
         }
+
+        //phones: one row per logo, with the logos in a column of their own
+        @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+            align-items: stretch;
+            gap: 28px;
+
+            li {
+                display: grid;
+                grid-template-columns: 106px 1fr;
+                gap: 16px;
+                max-width: 400px;
+                text-align: left;
+            }
+
+            img {
+                justify-self: center;
+                max-width: 106px;
+                max-height: 62px;
+            }
+        }
     }
 
     .landing-footer__middle {
@@ -81,7 +126,7 @@ footer.footer--landing {
         align-items: center;
         justify-content: space-between;
         gap: 24px;
-        padding: 24px 0;
+        padding: 27px 0 26px;
         border-top: 1px solid $color_red;
         border-bottom: 1px solid $color_red;
 

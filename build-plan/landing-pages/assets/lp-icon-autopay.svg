@@ -1,16 +1,12 @@
 <svg width="48" height="47" viewBox="0 0 48 47" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="48" height="47" fill="#F5F5F5"/>
 <g id="Refinances">
-<rect width="1440" height="17174" transform="translate(-768 -7416)" fill="white"/>
 <g id="Layout / 398 /">
-<rect width="1440" height="1517" transform="translate(-768 -987)" fill="#D9D9D9"/>
 <g id="Container">
 <g id="Component">
 <g id="Row">
 <g id="Column">
 <g id="Card">
 <mask id="path-1-outside-1_0_1" maskUnits="userSpaceOnUse" x="-33" y="-113" width="626" height="405" fill="black">
-<rect fill="white" x="-33" y="-113" width="626" height="405"/>
 <path d="M-32 -112H592V291H-32V-112Z"/>
 </mask>
 <path d="M-32 -112H592V291H-32V-112Z" fill="white"/>

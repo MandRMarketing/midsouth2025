@@ -13,13 +13,13 @@
         flex-direction: column;
         gap: 24px;
         margin: 0;
-        padding: 32px;
-        background-color: $color_white_alt;
+        padding: 32px 21px 32px 32px;
+        background-color: #f2f2f2;
         border-bottom: 2px solid $color_red;
 
         @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
             gap: 16px;
-            padding: 24px;
+            padding: 24px 20px;
         }
 
         &:before {
@@ -30,6 +30,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            height: 19px;
+            padding-right: 11px;
 
             img {
                 margin: 0;
@@ -51,6 +53,10 @@
         &__name {
             font-size: 18px;
             font-weight: 600;
+
+            @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+                font-size: 16px;
+            }
         }
     }
 }

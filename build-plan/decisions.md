@@ -14,3 +14,11 @@
 - The landing header shows the site-wide emergency message when it is on. It is not in the design.
 - The Medallia script is left off these pages.
 - Copy follows Figma. Where Figma and the copy doc differ, see `open-questions.md`.
+
+## Design audit (2026-12-22): where the pages differ from Figma on purpose
+- Where Figma is inconsistent with itself, the pages use one value: step card text starts at the same height in every card, list icons share one text offset and row height, the message form has the same gap above it on all three pages, "Step 2" uses the brand red, and first-column table headings are centered.
+- FAQs start closed. Figma shows them all open.
+- Eric's video still keeps its real proportions. Figma squashes it by about 9%.
+- The calculator's tax rate field shows "%", not Figma's "#". The phone field keeps its "(999) 999-9999" hint.
+- Not in Figma: the disclosures section, the dealerships PDF button, and the emergency message bar.
+- Phones: the only mobile design is a hidden, older frame of the auto page. Its heading sizes, card padding and footer layout are used. Its 14px body text and 12px footer links are kept larger for readability (table cells are 14px), and the dealer list stays visible (the frame shows only the button).

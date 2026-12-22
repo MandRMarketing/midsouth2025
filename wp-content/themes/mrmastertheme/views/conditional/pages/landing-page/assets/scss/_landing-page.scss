@@ -86,6 +86,11 @@ body.page-category-landing-page {
         }
     }
 
+    h3,
+    .toggle__trigger {
+        color: #0b0b0b;
+    }
+
     .intro-content,
     .outro-content,
     .callout .content {
@@ -130,7 +135,32 @@ body.page-category-landing-page {
         }
 
         .outro-content {
-            margin-top: 24px;
+            margin-top: 0;
+
+            .button {
+                margin-top: 0;
+            }
+        }
+    }
+
+    //the refinance page's rates sit closer to the text above & the button below
+    .lp-compact {
+        .intro-content {
+            margin-bottom: 58px;
+        }
+
+        .outro-content {
+            margin-top: 58px;
+        }
+
+        @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+            .intro-content {
+                margin-bottom: 40px;
+            }
+
+            .outro-content {
+                margin-top: 40px;
+            }
         }
     }
 
@@ -189,8 +219,12 @@ body.page-category-landing-page {
             }
         }
 
+        p + p:not(:has(.button)) {
+            margin-top: 30px;
+        }
+
         .button {
-            margin-top: 48px;
+            margin-top: 56px;
             background-color: $color_white;
             color: #0b0b0b;
 
@@ -214,12 +248,8 @@ body.page-category-landing-page {
         &:after {
             content: '';
             position: absolute;
-            right: 0;
-            bottom: 0;
-            width: 700px;
-            max-width: 60%;
-            height: 520px;
-            background: url('views/conditional/pages/landing-page/assets/images/dot-pattern.svg') right bottom / 700px 520px no-repeat;
+            inset: 0;
+            background: url('views/conditional/pages/landing-page/assets/images/dot-pattern.svg') right -80px bottom -128px / 920px 967px no-repeat;
             pointer-events: none;
             z-index: 0;
 
@@ -229,15 +259,20 @@ body.page-category-landing-page {
         }
     }
 
+    //the design uses the same pattern at a different size & position in these sections
+    .video-testimonial.lp-dots:after {
+        background-position: right -411px bottom -445px;
+        background-size: 1238px 1151px;
+    }
+
+    #dealers.lp-dots:after {
+        background-position: right -357px bottom -64px;
+        background-size: 1013px 942px;
+    }
+
     .lp-dots-left:after {
-        right: auto;
-        bottom: auto;
-        top: 0;
-        left: 0;
-        height: 700px;
-        width: 520px;
-        max-width: 40%;
-        background-size: 700px 520px;
+        background-position: right -443px bottom -140px;
+        background-size: 1238px 1151px;
         transform: rotate(180deg);
     }
 
@@ -246,14 +281,18 @@ body.page-category-landing-page {
         background-color: #f2f2f2;
 
         span.module-settings span.background {
-            background-size: auto 440px;
-            background-position: right top;
-            opacity: 0.4;
+            background-size: 794px 530px;
+            background-position: right -178px top;
+            opacity: 0.19;
 
             @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
                 display: none;
             }
         }
+    }
+
+    .lp-corner-photo--refinance span.module-settings span.background {
+        background-position: right -120px top -31px;
     }
 
     //tables
@@ -314,9 +353,13 @@ body.page-category-landing-page {
             }
         }
 
+        table:not(.has-highlighted-column) th:first-child:nth-last-child(3) {
+            width: 34.7%;
+        }
+
         table.has-highlighted-column {
             th:first-child {
-                width: 36%;
+                width: 43%;
 
                 @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
                     width: 30%;
@@ -325,14 +368,25 @@ body.page-category-landing-page {
 
             th {
                 @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
-                    padding: 14px 4px;
-                    font-size: 16px;
+                    padding: 14px 3px;
+                    font-size: clamp(14px, 4.2vw, 18px);
                 }
             }
 
-            tbody td:first-child {
-                font-weight: 700;
-                text-align: left;
+            tbody td {
+                @media screen and (min-width: calc($breakpoint_tablet_medium_portrait + 1px)) {
+                    padding-left: 20px;
+                    padding-right: 20px;
+                }
+
+                &:first-child {
+                    font-weight: 700;
+                    text-align: left;
+
+                    @media screen and (min-width: calc($breakpoint_tablet_medium_portrait + 1px)) {
+                        padding-left: 24px;
+                    }
+                }
             }
         }
     }
@@ -369,7 +423,7 @@ body.page-category-landing-page {
         }
 
         &__trigger {
-            padding: 20px 48px 20px 0;
+            padding: 21px 72px 20px 0;
             background: transparent;
             font-size: 20px;
             line-height: 1.5;
@@ -377,7 +431,8 @@ body.page-category-landing-page {
             text-transform: none;
 
             @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
-                font-size: 18px;
+                padding: 20px 44px 20px 0;
+                font-size: 16px;
             }
 
             &-icon {
@@ -422,12 +477,29 @@ body.page-category-landing-page {
         }
     }
 
+    #dealers h2 {
+        padding-bottom: 26px;
+    }
+
+    #dealers .column + .column {
+        padding-left: 8px;
+
+        @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+            padding-left: 0;
+        }
+    }
+
     ul.dealer-list {
         columns: 3;
         column-gap: 48px;
         list-style: disc;
-        margin: 48px 0 0;
-        padding-left: 20px;
+        margin: 32px 0 0;
+        padding-left: 14px;
+
+        @media screen and (min-width: 1440px) {
+            column-gap: 80px;
+            margin-right: -49px;
+        }
 
         @media screen and (max-width: $breakpoint_before_tablet) {
             columns: 2;
@@ -443,6 +515,10 @@ body.page-category-landing-page {
             line-height: 1.5;
             list-style: inherit;
             break-inside: avoid;
+
+            &::marker {
+                font-size: 0.75em;
+            }
         }
 
         +p {
@@ -462,7 +538,7 @@ body.page-category-landing-page {
 
     //message form
     .gform_wrapper {
-        margin-top: 40px;
+        margin-top: 46px;
 
         .gform_fields {
             gap: 24px;
@@ -472,10 +548,16 @@ body.page-category-landing-page {
             margin-bottom: 8px;
             font-size: 18px !important;
             font-weight: 400 !important;
+            line-height: 1.5 !important;
 
             @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
                 font-size: 16px !important;
             }
+        }
+
+        .gfield_required,
+        .gfield_required * {
+            font-size: inherit !important;
         }
 
         .ginput_container {
@@ -497,11 +579,13 @@ body.page-category-landing-page {
             }
 
             textarea {
-                height: 176px;
+                height: 177px !important;
+                min-height: 0 !important;
             }
         }
 
         .gfield--type-html {
+            margin-top: -7px;
             font-size: 18px;
             font-style: italic;
             line-height: 1.5;
@@ -513,7 +597,7 @@ body.page-category-landing-page {
 
         .gform_footer {
             justify-content: center;
-            margin: 40px 0 0;
+            margin: 47px 0 0;
             padding: 0;
         }
     }

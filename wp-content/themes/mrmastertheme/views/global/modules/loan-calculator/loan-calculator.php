@@ -36,7 +36,7 @@ $calculators = [
             'months' => ['Months remaining', true, '', ''],
             'rate' => ['New interest rate', true, '', '%'],
         ],
-        'term_label' => 'New loan term',
+        'term_label' => 'Loan term',
         'terms' => [36, 48, 60, 72, 84],
         'results' => [
             'difference' => 'Estimated monthly difference',

@@ -28,8 +28,14 @@
 
     .landing-menu__nav {
         display: flex;
+        flex: 1;
         align-items: center;
         gap: 32px;
+
+        //the links sit centered between the logo & the button
+        .landing-links {
+            margin: 0 auto;
+        }
 
         @media screen and (max-width: $breakpoint_tablet_medium_landscape) {
             display: none;
@@ -101,7 +107,7 @@
     }
 
     a {
-        color: $color_black;
+        color: #0b0b0b;
         text-decoration: none;
 
         &:hover,

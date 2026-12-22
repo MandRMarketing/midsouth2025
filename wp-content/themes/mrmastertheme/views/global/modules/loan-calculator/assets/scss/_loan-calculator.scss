@@ -68,8 +68,13 @@
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            color: #595959;
+            opacity: 0.6;
             pointer-events: none;
+        }
+
+        input::placeholder {
+            color: #0b0b0b99;
+            opacity: 1;
         }
 
         &[data-before] {
@@ -96,6 +101,8 @@
 
         &--select {
             select {
+                height: 43px;
+                padding-left: 11px;
                 appearance: none;
                 cursor: pointer;
             }
@@ -103,12 +110,13 @@
             &:after {
                 content: '';
                 position: absolute;
-                top: 18px;
+                top: 15px;
                 right: 20px;
                 width: 8px;
                 height: 8px;
                 border-right: 2px solid $color_black_alt;
                 border-bottom: 2px solid $color_black_alt;
+                opacity: 1;
                 transform: rotate(45deg);
                 pointer-events: none;
             }
@@ -127,11 +135,17 @@
     }
 
     .loan-calculator__disclaimer {
+        margin-bottom: 16px;
         font-size: 16px;
         font-style: italic;
     }
 
     .loan-calculator__results {
+        dl:not([hidden]),
+        .loan-calculator__message:not([hidden], :empty) {
+            margin-bottom: 24px;
+        }
+
         dl,
         .loan-calculator__message {
             margin: 0;

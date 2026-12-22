@@ -1,9 +1,6 @@
 <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="48" height="48" fill="#F5F5F5"/>
 <g id="Personal Loans" clip-path="url(#clip0_0_1)">
-<rect width="1440" height="18894" transform="translate(-768 -8415.5)" fill="white"/>
 <g id="Layout / 398 /">
-<rect width="1440" height="1467" transform="translate(-768 -501.5)" fill="white"/>
 <g id="Container">
 <g id="Component">
 <g id="Row">
@@ -11,7 +8,6 @@
 <g id="Card">
 <g clip-path="url(#clip1_0_1)">
 <mask id="path-1-outside-1_0_1" maskUnits="userSpaceOnUse" x="-33" y="-112.5" width="626" height="405" fill="black">
-<rect fill="white" x="-33" y="-112.5" width="626" height="405"/>
 <path d="M-32 -111.5H592V291.5H-32V-111.5Z"/>
 </mask>
 <path d="M-32 -111.5H592V291.5H-32V-111.5Z" fill="white"/>

@@ -144,26 +144,6 @@ body.page-category-landing-page {
         }
     }
 
-    //the calculator's fields line up with the fields in the loan application, which JotForm insets 22px & caps at 1172px
-    #calculator {
-        > .container {
-            max-width: none;
-
-            @media screen and (min-width: $breakpoint_before_mobile_large) {
-                padding-left: calc(5% + 22px);
-                padding-right: calc(5% + 22px);
-            }
-        }
-
-        .loan-calculator__form {
-            max-width: calc(#{$global_container_width_standard} - 44px);
-
-            @media screen and (max-width: $breakpoint_laptop_large) {
-                max-width: 1172px;
-            }
-        }
-    }
-
     //the refinance page's rates sit closer to the text above & the button below
     .lp-compact {
         .intro-content {
@@ -498,16 +478,11 @@ body.page-category-landing-page {
         }
     }
 
-    //the application form is as wide as on the main site's Loan Application page; its heading & intro stay at the design's width
+    //JotForm insets its fields 22px, so the frame is 22px wider on each side to give the fields the design's 768px
     #application .content-row .columns {
-        width: $global_container_width_standard;
-        max-width: 100%;
-        padding-left: 0;
-        padding-right: 0;
-
-        @media screen and (max-width: $breakpoint_laptop_large) {
-            width: 100%;
-            padding: $global_container_responsive_left_right_padding;
+        @media screen and (min-width: $breakpoint_tablet_medium_portrait) {
+            padding-left: calc(var(--lp-gutter) - 22px);
+            padding-right: calc(var(--lp-gutter) - 22px);
         }
     }
 

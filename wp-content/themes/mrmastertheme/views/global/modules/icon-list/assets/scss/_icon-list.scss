@@ -1,0 +1,70 @@
+.list-with-icons {
+    .list-with-icons__columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+
+        @media screen and (max-width: $breakpoint_tablet_medium_landscape) {
+            gap: 40px;
+        }
+
+        @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+
+        &[data-image-position='left'] .list-with-icons__image {
+            @media screen and (min-width: $breakpoint_tablet_medium_portrait) {
+                order: -1;
+            }
+        }
+    }
+
+    .list-with-icons__items {
+        display: grid;
+        gap: 16px;
+        list-style: none;
+        margin: 40px 0 0;
+        padding: 0;
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 0;
+            padding: 0;
+            font-size: 18px;
+            line-height: 1.5;
+
+            @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+                font-size: 16px;
+            }
+
+            &:before {
+                display: none;
+            }
+        }
+
+        img {
+            flex: none;
+            width: 38px;
+            height: 38px;
+            margin: 0;
+            object-fit: contain;
+        }
+    }
+
+    .list-with-icons__image {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 600 / 640;
+        margin: 0;
+        object-fit: cover;
+
+        @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+            aspect-ratio: 1;
+        }
+    }
+}

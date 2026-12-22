@@ -164,5 +164,16 @@
 
         return $content;
     }
+
+    // Unlisted landing pages under /lp/: don't let WordPress guess its way to them from a similar, missing URL
+    add_filter('redirect_canonical', 'mandr_no_guessed_landing_page_redirects');
+    function mandr_no_guessed_landing_page_redirects($redirect_url)
+    {
+        if ($redirect_url && is_404() && strpos((string) wp_parse_url($redirect_url, PHP_URL_PATH), '/lp/') === 0) {
+            return false;
+        }
+
+        return $redirect_url;
+    }
 ?>
  

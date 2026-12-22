@@ -1,0 +1,172 @@
+footer.footer--landing {
+    background-color: #f2f2f2;
+
+    .landing-footer {
+        max-width: calc(var(--lp-content) + 2 * var(--lp-gutter));
+        margin: 0 auto;
+        padding: 80px var(--lp-gutter) 32px;
+
+        @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+            padding-top: 48px;
+        }
+
+        a:hover,
+        a:focus {
+            color: $color_red;
+        }
+    }
+
+    .landing-footer__certifications {
+        display: flex;
+        justify-content: space-between;
+        gap: 32px;
+        list-style: none;
+        margin: 0;
+        padding: 0 0 24px;
+
+        li {
+            display: flex;
+            flex: 1 1 auto;
+            align-items: center;
+            gap: 32px;
+            max-width: 480px;
+            margin: 0;
+            padding: 0;
+            color: $color_black;
+            font-size: 16px;
+            line-height: 25px;
+
+            &:before {
+                display: none;
+            }
+
+            +li {
+                padding-left: 32px;
+                border-left: 2px solid #d9d9d9;
+            }
+
+            > div {
+                max-width: 303px;
+            }
+        }
+
+        img {
+            flex: none;
+            width: auto;
+            max-width: 137px;
+            height: auto;
+            max-height: 86px;
+            margin: 0;
+        }
+
+        @media screen and (min-width: calc($breakpoint_tablet_medium_landscape + 1px)) {
+            display: grid;
+            grid-template-columns: 502fr 398fr 380fr;
+            gap: 0;
+
+            li {
+                max-width: none;
+                min-height: 98px;
+                gap: 30px;
+
+                +li {
+                    padding-left: clamp(24px, 4vw, 58px);
+                }
+
+                &:last-child {
+                    gap: 20px;
+
+                    > div {
+                        max-width: 140px;
+                    }
+                }
+            }
+        }
+
+        @media screen and (max-width: $breakpoint_tablet_medium_landscape) {
+            flex-direction: column;
+            align-items: center;
+
+            li {
+                flex-direction: column;
+                gap: 12px;
+                font-size: 16px;
+                text-align: center;
+
+                +li {
+                    padding-left: 0;
+                    border-left: none;
+                }
+            }
+        }
+
+        //phones: one row per logo, with the logos in a column of their own
+        @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+            align-items: stretch;
+            gap: 28px;
+
+            li {
+                display: grid;
+                grid-template-columns: 106px 1fr;
+                gap: 16px;
+                max-width: 400px;
+                text-align: left;
+            }
+
+            img {
+                justify-self: center;
+                max-width: 106px;
+                max-height: 62px;
+            }
+        }
+    }
+
+    .landing-footer__middle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 27px 0 26px;
+        border-top: 1px solid $color_red;
+        border-bottom: 1px solid $color_red;
+
+        .site-home-link img {
+            display: block;
+            width: 218px;
+            height: auto;
+        }
+
+        .landing-links li {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        @media screen and (max-width: $breakpoint_tablet_medium_landscape) {
+            flex-direction: column;
+
+            .landing-links {
+                justify-content: center;
+                gap: 12px 24px;
+            }
+        }
+    }
+
+    .landing-footer__legal {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 24px;
+        padding-top: 32px;
+        font-size: 16px;
+        line-height: 1.5;
+        text-align: center;
+
+        > * {
+            margin: 0;
+        }
+
+        @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+            font-size: 14px;
+        }
+    }
+}

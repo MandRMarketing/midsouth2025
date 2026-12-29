@@ -35,3 +35,4 @@ Built from the Figma file as it stood on 2026-12-29. Where the pages still diffe
 - "Ashley R." is spelled correctly (Figma: "Ashely").
 - The two columns of cards under "Find the Personal Loan That Fits Your Needs" are the same width. Figma's differ by 30px.
 - Footer links Personal Loan/Auto Loan, Checking and Savings go to the site's existing pages. They are editable per page ("Footer Links").
+- JotForm leaves blank space at the bottom of its frame (more when the frame is wider than 768px). The pages trim it so the section ends with the same padding as the others (Logan, 2026-12-29). The amounts are in `_landing-page.scss` and `jotform-spacing.js`; recheck them if the form's theme or "Powered by" line changes in JotForm.

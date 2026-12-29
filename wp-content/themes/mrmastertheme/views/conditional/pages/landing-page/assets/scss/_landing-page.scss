@@ -481,6 +481,26 @@ body.page-category-landing-page {
         }
     }
 
+    //JotForm leaves blank space under its button: about 20px, or 174px when its frame is wider than 768px (see jotform-spacing.js)
+    #application {
+        p:has(> iframe) {
+            overflow: hidden;
+        }
+
+        iframe.is-application {
+            margin-bottom: -20px;
+
+            @media screen and (min-width: 805px) {
+                margin-bottom: -174px;
+            }
+        }
+
+        //the white strip that hides the bottom of the frame would now cover the button
+        .content-row::after {
+            display: none;
+        }
+    }
+
     #application .column > {
 
         h2,

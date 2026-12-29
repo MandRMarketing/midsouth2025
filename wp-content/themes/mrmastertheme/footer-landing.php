@@ -2,6 +2,7 @@
 //Slim footer for paid-traffic landing pages (page category: landing-page). Loaded with get_footer('landing').
 //Medallia is left out on purpose, the same way footer.php leaves it out of /loan-application/: these pages embed the loan application.
 $copyright_name = get_field('landing_footer_name') ?: get_bloginfo('name');
+$footer_links = get_field('landing_footer_links') ?: [];
 $certifications = get_field('certifications', 'options');
 ?>
 <footer class="footer--landing">
@@ -19,15 +20,14 @@ $certifications = get_field('certifications', 'options');
             </ul>
         <?php endif; ?>
         <div class="landing-footer__middle">
-            <?php get_template_part('views/global/widgets/site-logo-home-link/site-logo-home-link'); ?>
+            <?php get_template_part('views/global/widgets/site-logo-home-link/site-logo-home-link-standard'); ?>
             <nav aria-label="Footer">
-                <?php get_template_part('views/global/header/navigation/landing-menu/landing-menu-links'); ?>
+                <?php get_template_part('views/global/header/navigation/landing-menu/landing-menu-links', null, ['extra_links' => $footer_links]); ?>
             </nav>
         </div>
         <div class="landing-footer__legal">
             <p>&copy; <?= wp_date('Y') ?> <?= esc_html($copyright_name) ?>. All rights reserved.</p>
             <a href="<?= esc_url(home_url('/privacy-policy/')) ?>">Privacy Policy</a>
-            <a href="#disclosures">Disclosures</a>
         </div>
     </div>
 </footer>

@@ -6,6 +6,8 @@
 
 **2026-12-22:** deployed to production at Logan's request, and the three pages created there under `/lp/` (page IDs 11364 auto, 11365 personal, 11366 refinance; form ID 6). They are published but noindexed, left out of the sitemap, site search and page category archive, and not linked from anywhere.
 
+**2026-12-29:** updated all three pages to the revised Figma design on the Local site, branch `feature/landing-page-design-updates`. Not pushed or deployed. Production needs both the theme files and the content (`populate.php live commit`); deploy the theme first. Checked at 1440 against Figma, plus 390 and 1920; five existing pages are unchanged.
+
 ## Checked
 - All three pages at 1440 and 390: no sideways scrolling.
 - Calculators (results checked against a separate calculation), required-field errors, FAQs, mobile menu, section links, video popup.

@@ -5,7 +5,7 @@ Grouped by the page each issue is on. Temporary URLs: Auto Loans `/lp/auto-loans
 ## Must be settled before go-live
 
 ### Auto Loans only
-1. **Rate claims conflict.** The rates intro says "the same low rates on every term up to 60 months" and the "Low Rates, New or Used" card says "3.75% APR on terms up to 60 months", but the rates table shows 4.10% for 37-60 months. Client to confirm which is right, and whether the 3.75% in the hero needs to change too (team, 2026-12-22).
+1. **Rate claims conflict.** The "Low Rates, New or Used" card says "3.75% APR on terms up to 60 months", but the rates table shows 4.10% for 37-60 months. Client to confirm which is right, and whether the 3.75% in the hero needs to change too (team, 2026-12-22).
 
 ### Personal Loans only
 - None. See the shared issues below.
@@ -22,14 +22,16 @@ Grouped by the page each issue is on. Temporary URLs: Auto Loans `/lp/auto-loans
 ## Smaller content points
 
 ### Personal Loans only
+- Figma drops footnote 2 (Federal Reserve G.19), the source for "more than 20% APR". The page keeps it. Designer to confirm.
 - Figma leaves "Educational costs" off the "Life's Surprises" list; the copy doc has it. Built to Figma.
 - Some list icons are reused for unrelated items, as in Figma (for example, a car beside "Medical bills" and beside "Proof of income").
 
 ### Auto Refinance only
 - "Ashley R." (video testimonial) had a typo in the source, now fixed.
-- The rates table heading uses footnote 2, per the copy doc.
+- Figma drops the text of footnote 4 (extending the loan term) but the first FAQ still refers to it. The page keeps it. Designer to confirm.
 - Some checklist icons are reused for unrelated items, as in Figma (for example, a receipt beside "Proof of auto insurance").
 
 ### All three pages
+- Figma dates the auto APR footnotes October 13, 2026; the pages keep December 14, 2026.
 - The footer company name differs from the design's.
 - The loan application's fields don't match Figma (outlined white fields instead of grey ones without borders). They are styled in JotForm, which the page can't override.

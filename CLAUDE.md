@@ -462,7 +462,7 @@ Standard pages also have optional `intro_content`, `outro_content`, `background`
 A page with the `landing-page` term in `page_category` uses `header-landing.php`,
 `footer-landing.php`, the hero from the "Landing Page" field group (`group_c190bf85e4415.json`) and
 then the normal `modules` field. The menu links to the section IDs `rates`, `calculator`, `faqs`
-and `application`; the footer links to `disclosures`. All five modules below also take `tag_type`, `container_width`,
+and `application`; `disclosures` holds the footnotes above the footer. All five modules below also take `tag_type`, `container_width`,
 `unique_identifiers`, `padding` and `background`.
 
 - `reviews`: `intro_content`, `reviews[]` → `{ review, name }`

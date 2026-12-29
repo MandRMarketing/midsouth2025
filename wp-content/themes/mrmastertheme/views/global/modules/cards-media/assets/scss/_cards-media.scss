@@ -68,8 +68,12 @@
             }
         }
 
-        .cards-media__grid[data-columns='two'] .media-card--icon {
-            min-height: 403px;
+        .cards-media__grid[data-columns='two'] .media-card {
+            min-height: 258px;
+
+            &--icon {
+                min-height: 330px;
+            }
         }
     }
 
@@ -174,7 +178,7 @@
         }
 
         .media-card__content {
-            padding: 23px;
+            padding: 28px 23px 23px;
 
             @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
                 padding: 19px 15px;
@@ -194,6 +198,10 @@
     &.lp-tall-steps .media-card {
         @media screen and (min-width: $breakpoint_before_tablet) {
             min-height: 540px;
+
+            .media-card__content {
+                padding-top: 39px;
+            }
 
             .media-card__image {
                 min-height: 270px;

@@ -24,7 +24,6 @@ $commit = in_array('commit', $args ?? [], true);
 $form_recipient = $live ? 'moreinformation@midsouthfcu.org' : 'landing-page-placeholder@example.com';
 
 $jotform_script = '<script type="text/javascript" src="https://form.jotform.com/jsform/260716264091051"></script>';
-$dealer_pdf_id = 10435;
 $modules_field_key = 'field_6973d68ba6a50';
 $title_area_field_key = 'field_6973d68ba2fb5';
 
@@ -311,17 +310,22 @@ $application = function ($heading, $copy) use ($content, $row, $intro, $jotform_
 $message = function ($copy) use ($content, $row, $intro, $form_id, $dark_grey) {
     return $content([$row($intro('Message MidSouth', $copy) . "\n[gravityform id=\"$form_id\" title=\"false\" description=\"false\" ajax=\"true\"]")], 'message', 'lp-centered', $dark_grey);
 };
-$disclosures = function ($paragraphs) use ($content, $row) {
-    $paragraphs[] = 'MidSouth Community Federal Credit Union is federally insured by NCUA. An Equal Opportunity Lender.';
-    return $content([$row('<h2>Disclosures</h2><p>' . implode('</p><p>', $paragraphs) . '</p>', 'standard')], 'disclosures', 'lp-disclosures');
+$disclosures = function ($paragraphs) use ($content, $row, $grey) {
+    //the design shows these without a heading, directly above the footer. The heading is for screen readers.
+    return $content([$row('<h2 data-visually-hidden="true">Disclosures</h2><p>' . implode('</p><p>', $paragraphs) . '</p>', 'standard')], 'disclosures', 'lp-disclosures', $grey);
 };
 
 /* ---------- Content shared by more than one page ---------- */
 
 $counties = 'Membership is available to anyone who lives, works, or attends school in Baldwin, Bibb, Crawford, Hancock, Houston, Jones, Monroe, Peach, Pulaski, Putnam, Twiggs, Washington, or Wilkinson County.';
 
+//$loan: "an auto loan" or "a personal loan"
+$membership = function ($loan) use ($counties) {
+    return "Once you join, you can open an iChecking Account and earn dividends on your average daily balance. The more you swipe your debit card, the more you can earn! When you apply for $loan, membership becomes part of the application process. By joining MidSouth, you become a part-owner of a not-for-profit financial cooperative and experience benefits like lower rates, higher dividends, and reduced fees.</p><p>$counties";
+};
+
 $comparison = $table(
-    $intro('Credit Union vs. Bank: Which Is Better for Your Loan?', 'Banks are owned by stockholders. Credit unions like MidSouth are owned by their members. That means we serve members and members alone, which shapes every benefit we can provide.'),
+    $intro('Credit Union vs. Bank: Which Is Better for Your Loan?', 'Banks are owned by stockholders. Credit unions like MidSouth are owned by their members. That means we serve our members and they shape every benefit we can provide.'),
     [
         'Ownership' => ['Who owns it', "How it's run", 'Where earnings go', 'Deposit insurance'],
         'MidSouth' => ['Members, like you', 'Not-for-profit, guided by a member-elected board', 'Back to members through lower loan rates, higher dividends, and reduced fees', 'Federally insured by NCUA'],
@@ -349,9 +353,11 @@ $dealers = [
     'Pitts Toyota', 'Riverside Ford', 'Southern Ford of Thomaston', 'Sutton Acura', 'Sutton Chevrolet', 'Swans Automotive', 'Victory Lane Auto Sales', 'Volkswagen of Macon',
     'Volume Chevrolet', 'Walsh Honda',
 ];
-$dealer_pdf = wp_get_attachment_url($dealer_pdf_id);
-if (!$dealer_pdf) WP_CLI::error("Dealer PDF (attachment $dealer_pdf_id) not found");
-$dealer_pdf = set_url_scheme($dealer_pdf, 'https');
+$footer_links = function ($loan_label, $loan_path) {
+    $links = [];
+    foreach ([$loan_label => $loan_path, 'Checking' => '/checking-accounts/', 'Savings' => '/savings-accounts/'] as $label => $link) $links[] = ['label' => $label, 'link' => $link];
+    return $links;
+};
 
 $refinance_link = wp_make_link_relative(home_url('/lp/auto-refinance/'));
 
@@ -383,17 +389,17 @@ $pages['auto-loans'] = [
         ]),
         $video('M1hr2VIgXd0', $img('lp-poster-donna.jpg'), '<p>“That’s the benefit of being a MidSouth member—<strong>I get lower interest rates, great customer service, and a relationship with everyone at my branch.”</strong></p>', 'Donna B.'),
         $table(
-            $intro("Today's Auto Loan Rates", "Whether you're buying new or used, MidSouth offers the same low rates on every term up to 60 months. Compare them to your bank's or dealer's offer before you sign."),
+            $intro("Today's Auto Loan Rates"),
             ['Term' => $auto_terms, 'APR¹ as low as' => $auto_rates],
             $button('Get Preapproved'),
             0,
             $common('rates', '', $grey)
         ),
         $cards(
-            $intro('Why Finance Your Next Car With MidSouth?', "As a not-for-profit credit union, MidSouth works for our members and only our members. As a result, we're built to offer lower loan rates, higher dividends, and reduced fees."),
+            $intro('Why Finance Your Next Car With MidSouth?', "As a not-for-profit credit union, MidSouth works for our members. As a result, we're built to offer lower loan rates, higher dividends, and reduced fees."),
             [
                 ['Low Rates, New or Used', 'Rates as low as 3.75% APR¹ on terms up to 60 months, for new and used vehicles.', 'image', $img('lp-card-family-car.jpg')],
-                ['No Payment for 90 Days', 'Make your first payment up to 90 days after you buy, giving your budget room to breathe.²', 'icon', $img('lp-icon-paid.svg')],
+                ['No Payment for 90 Days', 'Make your first payment up to 90 days² after you buy, giving your budget room to breathe.', 'icon', $img('lp-icon-paid.svg')],
                 ['Bank Anywhere', 'Eight MidSouth branches, plus 30,000+ surcharge-free ATMs and 5,000+ shared credit union branches nationwide.', 'image', $img('lp-card-mobile-card.jpg')],
                 ['Bank From Your Phone', 'Apply online, then manage your loan and set up autopay in the MidSouth mobile app.', 'icon', $img('lp-icon-phone.svg')],
                 ['Finance at the Dealership', 'Get a MidSouth auto loan right on the showroom floor at participating local dealerships.', 'image', $img('lp-card-dealership.jpg')],
@@ -411,11 +417,11 @@ $pages['auto-loans'] = [
             $button('Get Preapproved')
         ),
         $cards(
-            $intro('Three Steps to Purchasing Your New Ride', 'Follow these steps to drive off the lot with confidence.'),
+            $intro('3 Steps To Purchasing Your New Ride', 'Follow these steps to drive off the lot with confidence.'),
             [
                 ['Get Preapproved Online', "Tell us about yourself and the vehicle you're shopping for, from your phone or computer.", 'image', $img('lp-step-apply.jpg'), 'Step 1'],
                 ['Get Your Decision', 'Our lending team reviews your application and walks you through your rate, term, and monthly payment.', 'image', $img('lp-step-decision.jpg'), 'Step 2'],
-                ['Shop With Confidence', 'Head to the dealership knowing your budget and your financing. Then set up autopay through digital banking so you never miss a payment.', 'image', $img('lp-step-shop.jpg'), 'Step 3'],
+                ['Get Your Car', 'Head to the dealership knowing your budget and your financing.', 'image', $img('lp-step-shop.jpg'), 'Step 3'],
             ],
             'three',
             $common('', '', $grey),
@@ -428,12 +434,12 @@ $pages['auto-loans'] = [
                 'column_count' => 'two',
                 'column_widths' => ['dual_column_width_selection' => 'variable', 'left_column_width' => 'one-half', 'right_column_width' => 'one-half'],
                 'column_content_halves_left' => '<h2>Already at the Dealership?</h2>',
-                'column_content_halves_right' => '<p>Ask if they offer MidSouth financing. Our indirect lending program lets you get a MidSouth auto loan on the showroom floor at participating local dealerships, and you can set up automatic payments right there, too!</p>',
+                'column_content_halves_right' => '<p>Ask if they offer MidSouth financing. Our indirect lending program lets you get a MidSouth auto loan on the showroom floor at participating local dealerships, and you can set up automatic payments right there, too!</p><p><button type="button" class="content-toggle" aria-expanded="true" aria-controls="dealer-list">View Participating Dealerships</button></p>',
                 'reverse_order_mobile' => 0,
             ],
-            $row('<ul class="dealer-list"><li>' . implode('</li><li>', $dealers) . '</li></ul>' . "\n" . $button('See Participating Dealerships', $dealer_pdf), 'standard'),
+            $row('<ul class="dealer-list" id="dealer-list"><li>' . implode('</li><li>', $dealers) . '</li></ul>', 'standard'),
         ], 'dealers', 'lp-dots'),
-        $band($intro('Not a Member Yet?', "Don't worry! You'll open your MidSouth membership as part of the process. $counties")),
+        $band($intro('Not a Member Yet?', $membership('an auto loan'))),
         $list(
             $intro('Items You’ll Need Before You Apply for an Auto Loan', 'Have the following handy before starting the application:'),
             [
@@ -447,11 +453,11 @@ $pages['auto-loans'] = [
             'right',
             $common('', 'lp-dots', $grey)
         ),
-        $band($intro('Protect Your Car and Your Credit', 'When you finance with MidSouth, ask about Guaranteed Asset Protection (GAP)³ and warranty products³ like Mechanical Breakdown Protection. GAP covers the remaining balance of your loan if your vehicle is totaled and you owe more than insurance pays.')),
+        $band($intro('Protect Your Car and Your Credit', 'When you finance with MidSouth, ask about Guaranteed Asset Protection (GAP)³ and warranty products³ like Mechanical Breakdown Protection. GAP covers the remaining balance of your loan in case you total your vehicle and end up owing more than insurance will pay. Similar to GAP, there are various warranty products—Mechanical Breakdown Protection and Depreciation Protection Waiver—designed to protect you in case your vehicle experiences problems.')),
         $faqs($intro('FAQs', 'Check out these answers to common questions about MidSouth auto loans and the application process.'), [
             'Can I get preapproved before I pick out a car?' => "Yes. Getting preapproved before you shop gives you a clear budget and a rate to compare against your bank's or dealer's financing.",
             'This is my first car loan. Can MidSouth help?' => 'Yes. Our lending team helps first-time buyers understand their budget, rate, and monthly payment before they shop, and answers questions along the way.',
-            'Do you offer auto loans for used cars?' => 'Yes. MidSouth offers the same rates on new and used vehicles, based on your term and credit.',
+            'Do you offer auto loans for used cars?' => 'Yes, MidSouth offers loans for both new and used cars with competitive rates, based on your term and credit.',
             'What affects my auto loan rate?' => 'Your rate depends on your credit history, your loan term, and our lending requirements. The rates above are our best rates for borrowers with excellent credit.¹',
             'Should I choose a shorter or longer loan term for my auto loan?' => 'A shorter term usually means a lower rate and less interest overall, with a higher monthly payment. A longer term lowers your monthly payment but increases the total interest you pay.',
             'How does the 90-day no-payment offer work?' => 'You can make your first payment up to 90 days after your loan closes. Interest still accrues during that time, and deferring your payment extends the life of the loan.²',
@@ -477,8 +483,8 @@ $pages['personal-loans'] = [
     'meta_description' => 'Personal loans from MidSouth Community FCU with fixed rates and fixed payments. Signature loans with no collateral and share secured loans to build credit. Join and apply online.',
     'hero' => [
         'image' => $img('lp-hero-personal.jpg'),
-        'rate_text' => 'Signature loan rates as low as',
-        'rate_highlight' => '9.90% APR¹',
+        'rate_text' => 'Rates as low as',
+        'rate_highlight' => '3.50% APR¹',
         'subheading' => '',
         'intro' => 'From an unexpected car repair to a medical bill, a personal loan from MidSouth gives you the funds you need, with a fixed rate and a fixed monthly payment.',
         'buttons' => [
@@ -501,12 +507,12 @@ $pages['personal-loans'] = [
                 ['Fixed Rate, Fixed Payment', 'Your rate and monthly payment stay the same for the life of the loan.'],
                 ['Need to Consolidate Debt?', 'Combine high-interest credit card balances into one fixed monthly payment.'],
             ],
-            'four',
+            'two',
             $common('', 'lp-corner-photo', '', 'standard', 'double', $img('lp-bg-bills.webp')),
             ['outro_content' => $button('Apply Now')]
         ),
         $table(
-            $intro("Today's Personal Loan Rates", "Compare these rates with your bank's personal loan and credit card rates."),
+            $intro("Today's Personal Loan Rates"),
             [
                 'Loan type' => ['Signature Loan', 'Share Secured Loan', 'Share Secured Loan', 'Share Secured Loan'],
                 'Term' => ['Up to 60 months', 'Up to 12 months', '13–24 months', '25–36 months'],
@@ -524,8 +530,8 @@ $pages['personal-loans'] = [
                 [$img('lp-icon-car.svg'), 'Medical bills'],
                 [$img('lp-icon-receipt.svg'), 'Home and car repairs'],
                 [$img('lp-icon-payments.svg'), 'Large purchases'],
-                [$img('lp-icon-article.svg'), 'Travel'],
-                [$img('lp-icon-article.svg'), 'Weddings and vacations'],
+                [$img('lp-icon-article.svg'), 'Travel and vacations'],
+                [$img('lp-icon-article.svg'), 'Weddings'],
             ],
             $img('lp-life-moments.jpg'),
             'left',
@@ -540,11 +546,11 @@ $pages['personal-loans'] = [
         $band($intro('Build Your Credit While You Borrow', 'A Share Secured Loan is one of the simplest ways to establish or rebuild your credit. Your savings or certificate balance secures the loan, so you can qualify for a lower rate. Those funds are held for the life of the loan, but they keep earning dividends. As you make on-time monthly payments, you build a positive credit history.') . $button('Apply Now')),
         $comparison,
         $cards(
-            $intro('Why Choose MidSouth?', "As a not-for-profit credit union, MidSouth works for our members and only our members. As a result, we're built to offer lower loan rates, higher dividends, and reduced fees."),
+            $intro('Why Choose MidSouth?', "As a not-for-profit credit union, MidSouth works for our members. As a result, we're built to offer lower loan rates, higher dividends, and reduced fees."),
             [
                 ['No Collateral Needed', 'Our Signature Loan is backed by your credit and your signature, not your car or home.', 'icon', $img('lp-icon-collateral.svg')],
                 ['Fixed Rate, Fixed Payment', 'Your rate and monthly payment stay the same for the life of the loan, so you always know what you owe.', 'icon', $img('lp-icon-paid.svg')],
-                ['8 Branches Nearby', 'Find us in Baldwin, Bibb, and Houston counties, plus dozens of surcharge-free ATMs across Middle Georgia.', 'icon', $img('lp-icon-branch.svg')],
+                ['Bank From Anywhere', 'Eight MidSouth branches, plus 30,000+ surcharge-free ATMs and 5,000+ shared credit union branches nationwide.', 'icon', $img('lp-icon-branch.svg')],
                 ['Easy Autopay', 'Schedule payments from your MidSouth checking or savings through digital banking or the mobile app.', 'icon', $img('lp-icon-autopay.svg')],
             ],
             'two',
@@ -556,13 +562,13 @@ $pages['personal-loans'] = [
             [
                 ['Apply Online', "Tell us about yourself and how much you'd like to borrow, from your phone or computer.", 'image', $img('lp-step-apply.jpg'), 'Step 1'],
                 ['Get Your Decision', 'Our lending team looks at the whole person, not just a credit score, and walks you through your rate, term, and monthly payment.', 'image', $img('lp-step-decision.jpg'), 'Step 2'],
-                ['Get Your Funds', 'Once your loan closes, your funds are ready to use. Set up autopay through digital banking so you never miss a payment.', 'image', $img('lp-step-funds.jpg'), 'Step 3'],
+                ['Get Your Funds', 'Once your loan closes, your funds are ready to use.', 'image', $img('lp-step-funds.jpg'), 'Step 3'],
             ],
             'three',
             $common('', '', $grey),
             ['image_position' => 'bottom']
         ),
-        $band($intro('Not a Member Yet? Not a Problem!', 'When you apply for a personal loan, membership becomes part of the application process. By joining MidSouth, you become a part-owner of a not-for-profit financial cooperative and experience benefits like lower rates, higher dividends, and reduced fees.') . "<p>$counties</p>"),
+        $band($intro('Not a Member Yet? Not a Problem!', $membership('a personal loan'))),
         $list(
             $intro("Items You'll Need Before You Apply for a Personal Loan", 'Have the following handy before starting the application:'),
             [
@@ -602,7 +608,7 @@ $pages['auto-refinance'] = [
     'hero' => [
         'image' => $img('lp-hero-refinance.jpg'),
         'rate_text' => 'Auto refinance rates as low as',
-        'rate_highlight' => '3.75% APR²',
+        'rate_highlight' => '3.75% APR¹',
         'subheading' => '',
         'intro' => 'Financed your vehicle through a bank or a dealer? Move your auto loan to MidSouth and you could lower your monthly payment and your rate! Same car. Better savings. Local service.',
         'buttons' => [
@@ -612,7 +618,7 @@ $pages['auto-refinance'] = [
     ],
     'modules' => [
         $reviews('5 Stars for Auto Financing', [
-            ['Adam M.', 'I financed a vehicle with MidSouth and was able to obtain the most competitive rate in Middle GA. Shay went above and beyond making it an extremely smooth process. I highly recommend, thank you!!'],
+            ['Adam M.', 'I financed a vehicle with MidSouth and was able to obtain the most competitive rate in Middle GA. The lending specialist went above and beyond making it an extremely smooth process. I highly recommend, thank you!!'],
             ['Nicole M.', 'Nice staff and really help get things done. Financed my car, no problems. And it is a collectable car, so some banks go 3 years on older cars. [MidSouth] helped me, and I have a 5-year loan. I was in and out in about 15 minutes. Thanks MidSouth!'],
             ['Belinda M.', 'I’ve been a customer for over 30+ years! I’m very happy with banking here! I’ve joined other banks &amp; tried to get a car loan &amp; was denied, not even refinancing the car I was driving! MidSouth came through for me!'],
         ]),
@@ -620,7 +626,7 @@ $pages['auto-refinance'] = [
         $cards(
             $intro('Is Your Car Loan Still the Right Fit?', "The loan you signed with your bank or dealer doesn't have to be the loan you stick with. Refinancing with MidSouth could lower your monthly payment, putting money back in your pocket."),
             [
-                ['Tight Payments', 'A new rate, a new term, or both could make your monthly budget easier to manage.⁴'],
+                ['Manage Payments', 'A new rate, a new term, or both could make your monthly budget easier to manage.'],
                 ['Improved Credit', 'A stronger score since your purchase could qualify you for a better rate and a lower payment.'],
                 ['Bank or Dealer Financing', "Loans from banks, dealers, and automakers aren't always the lowest rate available to you."],
                 ['Change in Rates', "Today's rate may be lower than the one you originally agreed to, which could lower your monthly payment."],
@@ -634,16 +640,16 @@ $pages['auto-refinance'] = [
             [
                 ['Apply Online', 'Tell us about yourself, your vehicle, and your current auto loan from your phone or computer.', 'image', $img('lp-step-apply.jpg'), 'Step 1'],
                 ['Get Your Decision', 'Our lending team reviews your application and walks you through your new rate, term, and monthly payment.', 'image', $img('lp-step-decision.jpg'), 'Step 2'],
-                ['We Pay Off Your Old Lender', 'Once your loan closes, MidSouth pays off your current lender and you start making payments to us. Set up autopay through digital banking so you never miss one.', 'image', $img('lp-step-payoff.jpg'), 'Step 3'],
+                ['We Pay Off Your Old Lender', 'Once your loan closes, MidSouth pays off your current lender and you start making payments to us.', 'image', $img('lp-step-payoff.jpg'), 'Step 3'],
             ],
             'three',
             $common('', 'lp-tall-steps', $dark_grey),
             ['image_position' => 'bottom']
         ),
-        $band($intro('Not a MidSouth Member Yet?', "Don’t worry! You'll open your MidSouth membership as part of the process. $counties") . $button('Start My Refinance')),
+        $band($intro('Not a MidSouth Member Yet?', $membership('an auto loan')) . $button('Start My Refinance')),
         $table(
             $intro('Auto Refinance Rates', 'Refinance your auto loan from another lender at the same low rates that MidSouth members get on new and used vehicles.'),
-            ['Term' => $auto_terms, 'APR² as low as' => $auto_rates],
+            ['Term' => $auto_terms, 'APR¹ as low as' => $auto_rates],
             $button('Start My Refinance'),
             0,
             $common('rates', 'lp-compact', $grey)
@@ -659,7 +665,7 @@ $pages['auto-refinance'] = [
             [
                 ['Serving Members Since 1936', 'Founded by two Bibb County school principals and serving Middle Georgia ever since.', 'icon', $img('lp-icon-star.svg')],
                 ['43,000+ Members', 'Your neighbors across 13 Middle Georgia counties already bank with us.', 'icon', $img('lp-icon-member.svg')],
-                ['8 Branches', 'Find us in Baldwin, Bibb, and Houston counties, plus at dozens of surcharge-free ATMs across Middle Georgia.', 'icon', $img('lp-icon-branch.svg')],
+                ['Bank From Anywhere', 'Eight MidSouth branches, plus 30,000+ surcharge-free ATMs and 5,000+ shared credit union branches nationwide.', 'icon', $img('lp-icon-branch.svg')],
                 ['Easy Autopay', 'Schedule payments from your MidSouth checking or savings through digital banking or the mobile app.', 'icon', $img('lp-icon-autopay.svg')],
             ],
             'two',
@@ -667,7 +673,7 @@ $pages['auto-refinance'] = [
             ['outro_content' => $button('Start My Refinance')]
         ),
         $comparison,
-        $band($intro('Protect Your Car and Your Credit With Guaranteed Asset Protection', 'When you refinance, ask about Guaranteed Asset Protection (GAP)³ and warranty products³ like Mechanical Breakdown Protection. GAP covers the remaining balance of your loan if your vehicle is totaled and you owe more than insurance pays.')),
+        $band($intro('Protect Your Car and Your Credit With Guaranteed Asset Protection', 'When you refinance, ask about Guaranteed Asset Protection (GAP)³ and warranty products³ like Mechanical Breakdown Protection. GAP covers the remaining balance of your loan in case you total your vehicle and end up owing more than insurance will pay. Similar to GAP, there are various warranty products—Mechanical Breakdown Protection and Depreciation Protection Waiver—designed to protect you in case your vehicle experiences problems.')),
         $list(
             $intro('Items You’ll Need Before You Apply for Auto Refinance', 'Have the following handy before starting the application:'),
             [
@@ -684,7 +690,7 @@ $pages['auto-refinance'] = [
         $faqs($intro('Your Auto Refinance Questions, Answered'), [
             'Will refinancing my auto loan lower my monthly payment?' => 'It can, through a lower rate, a longer term, or both. Keep in mind that a longer term may lower your payment but increase the total interest you pay over the life of the loan.⁴',
             'Can I refinance an auto loan from a bank or dealership?' => "Yes. Whether your loan came through a dealership, an automaker's finance company, or a national bank, you can apply to move it to MidSouth.",
-            'How much could I save by refinancing with MidSouth?' => 'It depends on your current rate, balance, remaining term, and credit. On average, credit union members who refinance save $102 a month.¹ Use the calculator above for an estimate, or call our lending team for a personal look at your numbers.',
+            'How much could I save by refinancing with MidSouth?' => 'It depends on your current rate, balance, remaining term, and credit. On average, credit union members who refinance save $102 a month.² Use the calculator above for an estimate, or call our lending team for a personal look at your numbers.',
             'Does applying for a new auto loan affect my credit?' => $credit_check_answer,
             'Do I need to be a MidSouth member before applying?' => $membership_answer,
             'Can I refinance an auto loan I already have with MidSouth?' => 'These rates apply to auto loans financed with other lenders. If you already have a MidSouth auto loan, call us at <a href="tel:4784757819">478-475-7819</a> to talk through your options.',
@@ -693,8 +699,8 @@ $pages['auto-refinance'] = [
         $application('Refinance Your Auto Loan', 'Keep more money in your wallet by applying for auto loan refinancing with MidSouth today!'),
         $message('Have a question about loans or rates? Fill out this form, and a team member will reach out shortly.'),
         $disclosures([
-            '¹Average monthly savings for borrowers who refinanced with a credit union, Experian, Q2 2026. Your savings will depend on your current loan, rate, term, and credit.',
-            '²' . $auto_apr_disclosure,
+            '¹' . $auto_apr_disclosure . ' For questions or complaints, please call <a href="tel:4784719946">478.471.9946</a>. Equal Opportunity Lender.',
+            '²Average monthly savings for borrowers who refinanced with a credit union, Experian, Q2 2026. Your savings will depend on your current loan, rate, term, and credit.',
             $gap_disclosure,
             '⁴Extending your loan term may lower your monthly payment but may increase the total amount of interest paid over the life of the loan.',
         ]),
@@ -735,6 +741,7 @@ foreach ($pages as $slug => $page) {
     update_field($title_area_field_key, ['page_title' => $page['h1'], 'include_intro_content' => 0, 'intro_content' => ''], $id);
     update_field('field_' . substr(md5('lp:lp/hero'), 0, 13), $page['hero'], $id);
     update_field('field_' . substr(md5('lp:lp/footer'), 0, 13), 'MidSouth Community Federal Credit Union', $id);
+    update_field('field_' . substr(md5('lp:lp/footer_links'), 0, 13), $slug === 'personal-loans' ? $footer_links('Auto Loan', '/auto-loans/') : $footer_links('Personal Loan', '/personal-loans/'), $id);
     update_field($modules_field_key, $page['modules'], $id);
 
     //The SEO Framework

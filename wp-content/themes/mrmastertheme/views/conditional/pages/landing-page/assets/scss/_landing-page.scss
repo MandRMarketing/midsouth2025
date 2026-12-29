@@ -144,8 +144,12 @@ body.page-category-landing-page {
         }
     }
 
-    //the refinance page's rates sit closer to the text above & the button below
+    //the refinance page's rates are bold, & sit closer to the text above & the button below
     .lp-compact {
+        &.table tbody td {
+            font-weight: 700;
+        }
+
         .intro-content {
             margin-bottom: 58px;
         }
@@ -333,10 +337,6 @@ body.page-category-landing-page {
                     font-size: 14px;
                 }
 
-                &:first-child {
-                    font-weight: 400;
-                }
-
                 &:not(:last-child, .is-highlighted) {
                     border-left: none;
                 }
@@ -382,11 +382,6 @@ body.page-category-landing-page {
 
                 &:first-child {
                     font-weight: 700;
-                    text-align: left;
-
-                    @media screen and (min-width: calc($breakpoint_tablet_medium_portrait + 1px)) {
-                        padding-left: 24px;
-                    }
                 }
             }
         }
@@ -512,7 +507,7 @@ body.page-category-landing-page {
         columns: 3;
         column-gap: 48px;
         list-style: disc;
-        margin: 32px 0 0;
+        margin: 6px 0 0;
         padding-left: 14px;
 
         @media screen and (min-width: 1440px) {
@@ -540,18 +535,81 @@ body.page-category-landing-page {
             }
         }
 
-        +p {
-            margin-top: 48px;
+        &[hidden] {
+            display: none;
         }
     }
 
+    //text button with an arrow, which opens & closes the dealer list
+    .content-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        padding: 12px 0;
+        background: transparent;
+        border: none;
+        color: #0b0b0b;
+        font-family: inherit;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.5;
+        text-align: left;
+        cursor: pointer;
+
+        &:after {
+            content: '';
+            flex: none;
+            width: 10px;
+            height: 10px;
+            border-top: 3px solid;
+            border-left: 3px solid;
+            transform: translateY(3px) rotate(45deg);
+        }
+
+        &[aria-expanded='false']:after {
+            transform: translateY(-3px) rotate(225deg);
+        }
+
+        &:hover,
+        &:focus {
+            color: $color_red;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $color_red;
+            outline-offset: 2px;
+        }
+
+        @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+            font-size: 16px;
+        }
+    }
+
+    //footnotes: no visible heading, on the same grey as the footer below
     .lp-disclosures {
-        h2 {
-            font-size: 30px;
+        padding-top: 59px !important;
+        padding-bottom: 12px !important;
+
+        @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+            padding-top: 48px !important;
+            padding-bottom: 0 !important;
         }
 
         p {
             font-size: 16px;
+            font-style: italic;
+
+            @media screen and (min-width: 1440px) {
+                padding: 0 10px;
+            }
+
+            +p {
+                margin-top: 15px;
+            }
+        }
+
+        h2 + p {
+            margin-top: 0;
         }
     }
 

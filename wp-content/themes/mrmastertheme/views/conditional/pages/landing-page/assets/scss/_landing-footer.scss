@@ -133,7 +133,8 @@ footer.footer--landing {
         .site-home-link img {
             display: block;
             width: 218px;
-            height: auto;
+            height: 85px;
+            object-fit: contain;
         }
 
         .landing-links li {

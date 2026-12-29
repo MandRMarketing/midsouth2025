@@ -19,10 +19,12 @@
     .site-home-link img {
         display: block;
         width: 231px;
-        height: auto;
+        height: 90px;
+        object-fit: contain;
 
         @media screen and (max-width: $breakpoint_tablet_medium_landscape) {
-            width: 145px;
+            width: auto;
+            height: 56px;
         }
     }
 

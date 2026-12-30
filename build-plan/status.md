@@ -8,6 +8,8 @@
 
 **2026-12-29:** updated all three pages to the revised Figma design on the Local site, branch `feature/landing-page-design-updates`. Deployed to production the same day (theme first, then the content with `populate.php live commit`). Checked at 1440 against Figma, plus 390 and 1920; five existing pages are unchanged.
 
+**2026-12-30:** applied the Ziflow revisions (branch `feature/landing-page-revisions`) and deployed them to production, theme first, then the content with `populate.php live commit`. 19 of the 24 Ziflow comments are resolved; the rest are in `open-questions.md`.
+
 ## Checked
 - All three pages at 1440 and 390: no sideways scrolling.
 - Calculators (results checked against a separate calculation), required-field errors, FAQs, mobile menu, section links, video popup.

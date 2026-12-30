@@ -4,7 +4,7 @@
 - Temporary URLs `/lp/auto-loans/`, `/lp/personal-loans/`, `/lp/auto-refinance/`, set to noindex. Final URLs come later.
 - The client's Ziflow edits are ignored.
 - On production, the message form goes to the same address as the site's Contact Form (Logan, 2026-12-22). Local keeps a placeholder.
-- Dealer names are plain text. The PDF button was replaced on 2026-12-29 by the design's "View Participating Dealerships" toggle, which starts open.
+- Dealer names are plain text. The PDF button was replaced on 2026-12-29 by the design's "View Participating Dealerships" toggle. It starts closed and is a red button (client, via Ziflow, 2026-12-30).
 - Final videos supplied by Logan 2026-12-22: Donna B. (auto), Eric R. (personal), Ashley R. (refinance).
 - "Terms of Service" is removed from the footer. "Disclosures" was removed with the 2026-12-29 design, which puts the footnotes directly above the footer.
 - The `thefontzone.com` script is left off these pages.
@@ -30,9 +30,13 @@
 ## Design update (2026-12-29, Logan: "get all of those added")
 Built from the Figma file as it stood on 2026-12-29. Where the pages still differ from it on purpose:
 - Auto Loans and Auto Refinance footnote 1 keeps December 14, 2026. Figma says October 13, 2026, before the December 14 rate change (team decision, 2026-12-22).
-- Personal Loans keeps footnote 2 (Federal Reserve G.19), the source for "more than 20% APR". Figma points that claim to the APR footnote.
-- Auto Refinance keeps footnote 4. Figma drops its text, but the first FAQ still refers to it.
 - "Ashley R." is spelled correctly (Figma: "Ashely").
 - The two columns of cards under "Find the Personal Loan That Fits Your Needs" are the same width. Figma's differ by 30px.
 - Footer links Personal Loan/Auto Loan, Checking and Savings go to the site's existing pages. They are editable per page ("Footer Links").
 - JotForm leaves blank space at the bottom of its frame (more when the frame is wider than 768px). The pages trim it so the section ends with the same padding as the others (Logan, 2026-12-29). The amounts are in `_landing-page.scss` and `jotform-spacing.js`; recheck them if the form's theme or "Powered by" line changes in JotForm.
+
+## Ziflow revisions (2026-12-30, team proofs of all three pages)
+- Personal Loans: footnote 2 (Federal Reserve G.19) is removed and "more than 20% APR" points to footnote 1. Auto Refinance: footnote 4 is removed, along with its marker in the first FAQ; that answer still says a longer term can cost more.
+- List icons follow the designer's updated Figma icons.
+- The site-wide notice bar uses smaller text on phones, on the landing pages only.
+- Videos open in a popup on phones too, on the landing pages only. The rest of the site sends phones to YouTube, which also fails inside Ziflow's preview.

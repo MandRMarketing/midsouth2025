@@ -2,7 +2,7 @@
 
 Checked 2026-12-29 against the live pages and the published container `GTM-THGHDZD9` (version 2). On the same
 day, five changes were made through the browser and **published as version 3** at Logan's request (to roll back, publish version 2).
-Nothing has been changed in GA4, Meta or JotForm.
+Nothing has been changed in GA4 or Meta. JotForm: see "Campaign parameters".
 
 ## Apply Now click: live
 Variable `LP - Apply Button Location`, trigger `Click - LP Apply Now`, tag `GA4 - LP Apply Now Click`. Copies are in `gtm/`, in the
@@ -31,11 +31,14 @@ reports, or a phone. Ad blockers stop the pixel, so test with them off.
   Protected Data Mode on, which fits; confirm in Events Manager. Until then, don't plan audiences or conversions based on page URLs.
 - Meta's bot blocking is on, so headless browsers send no PageView. Check the pixel in a normal browser.
 
-## Campaign parameters: the form needs fields
-JotForm's embed already copies the page's query string into the form's address (confirmed live on all three pages with test
-`utm_*`, `gclid` and `fbclid` values). The form has no fields to receive them. It needs hidden fields whose **unique names** are:
-`utm_source`, `utm_medium`, `utm_campaign`, `utm_id`, `utm_content`, `utm_term`, `gclid`, `fbclid`. No theme change is needed.
-Adding them changes MidSouth's form. The parameters are lost if the visitor leaves the page they landed on before applying.
+## Campaign parameters: saved in the form
+JotForm's embed copies the page's query string into the form's address. On 2026-12-30, at Logan's request, eight hidden, optional
+Short Text fields were added above Submit in form `260716264091051` (IDs 93-100). Their **unique names** must stay exactly:
+`utm_source`, `utm_medium`, `utm_campaign`, `utm_id`, `utm_content`, `utm_term`, `gclid`, `fbclid`.
+
+- Checked live: all three pages pass the values to the form and all eight fields fill in. Not checked with a real submission.
+- The main site's `/loan-application/` page uses the same form, so its applications record them too when the address has them.
+- The parameters are lost if the visitor leaves the page they landed on before applying.
 
 ## Application submission: detected in code, on hold
 - The form shows its thank-you text inside the embed; there is no thank-you page to track.

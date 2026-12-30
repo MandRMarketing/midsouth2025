@@ -345,14 +345,44 @@ $gap_disclosure = "³GAP and warranty products are not products of the Credit Un
 $credit_check_answer = 'Applying for a loan includes a credit check, which can cause a small, temporary change to your score. Our lending team can answer questions before you apply.';
 $membership_answer = "Yes, but joining is part of the process. If you live, work, or attend school in one of our 13 Middle Georgia counties, you're eligible.";
 
+// Addresses from the client's dealer PDF, checked 2026-12-30. An empty address had no working website, so the name stays plain text.
 $dealers = [
-    'ALM Chrysler Dodge Jeep Ram', 'ALM Kia of Perry', 'Phil Brannen Ford of Perry', 'Butler Chevrolet', 'Butler Lexus', 'Butler Nissan of Macon', 'Byron Auto Group',
-    'Childre Chevrolet, Buick, GMC', 'Dublin Chevrolet, Buick, GMC', 'Five Star Chevrolet, Cadillac, Buick, GMC', 'Five Star Chrysler, Dodge, Jeep, Ram of Macon',
-    'Five Star Chrysler, Dodge, Jeep, Ram of Warner Robins', 'Five Star Ford', 'Five Star Hyundai', 'Hamby Automotive', 'Hughes Honda', 'Hutchinson Buick, GMC',
-    'Hutchinson Kia', 'Hyundai of Milledgeville', 'Jackson Automotive Group', 'Jeff Smith Chrysler, Dodge, Jeep, Ram', 'Jeff Smith Ford', 'Lowe Toyota', 'Pinky’s Auto Sales',
-    'Pitts Toyota', 'Riverside Ford', 'Southern Ford of Thomaston', 'Sutton Acura', 'Sutton Chevrolet', 'Swans Automotive', 'Victory Lane Auto Sales', 'Volkswagen of Macon',
-    'Volume Chevrolet', 'Walsh Honda',
+    'ALM Chrysler Dodge Jeep Ram' => 'https://www.almcdjrperry.com/',
+    'ALM Kia of Perry' => 'https://www.almkiaperry.com/',
+    'Phil Brannen Ford of Perry' => 'https://www.wingateford.com/',
+    'Butler Chevrolet' => 'https://www.butlerchevy.com/',
+    'Butler Lexus' => 'https://www.butlerlexus.com/',
+    'Butler Nissan of Macon' => 'https://butlernissan.com/',
+    'Byron Auto Group' => 'https://byronautos.com/',
+    'Childre Chevrolet, Buick, GMC' => 'https://www.childrechevy.com/',
+    'Dublin Chevrolet, Buick, GMC' => 'https://www.mydublinchevrolet.com/',
+    'Five Star Chevrolet, Cadillac, Buick, GMC' => 'https://www.fivestarchevy.net/',
+    'Five Star Chrysler, Dodge, Jeep, Ram of Macon' => 'https://www.drivefivestar.com/',
+    'Five Star Chrysler, Dodge, Jeep, Ram of Warner Robins' => '',
+    'Five Star Ford' => 'https://www.fivestarfordga.com/',
+    'Five Star Hyundai' => 'https://www.hyundaiwarnerrobins.com/',
+    'Hamby Automotive' => 'https://www.hamby.com/',
+    'Hughes Honda' => 'https://www.hugheshonda.com/',
+    'Hutchinson Buick, GMC' => 'https://www.hutchinsongmc.com/',
+    'Hutchinson Kia' => 'https://www.kiaofmacon.com/',
+    'Hyundai of Milledgeville' => 'https://www.hyundaiofmilledgeville.com/',
+    'Jackson Automotive Group' => 'https://www.jacksonautomotive.com/',
+    'Jeff Smith Chrysler, Dodge, Jeep, Ram' => '',
+    'Jeff Smith Ford' => 'https://www.jeffsmithford.com/',
+    'Lowe Toyota' => 'https://www.lowetoyota.com/',
+    'Pinky’s Auto Sales' => '',
+    'Pitts Toyota' => 'https://www.pittstoyota.com/',
+    'Riverside Ford' => 'https://www.riversideford.net/',
+    'Southern Ford of Thomaston' => 'https://www.southernfordofthomaston.com/',
+    'Sutton Acura' => 'https://www.suttonacura.com/',
+    'Sutton Chevrolet' => 'https://www.byronchevy.com/',
+    'Swans Automotive' => '',
+    'Victory Lane Auto Sales' => 'https://victorylaneautos.com/',
+    'Volkswagen of Macon' => 'https://www.vwofmacon.com/',
+    'Volume Chevrolet' => 'https://www.volumechevrolet.com/',
+    'Walsh Honda' => 'https://www.walshhonda.com/',
 ];
+$dealer_items = array_map(fn($name, $url) => '<li>' . ($url ? '<a href="' . esc_url($url) . '">' . $name . '</a>' : $name) . '</li>', array_keys($dealers), $dealers);
 $footer_links = function ($loan_label, $loan_path) {
     $links = [];
     foreach ([$loan_label => $loan_path, 'Checking' => '/checking-accounts/', 'Savings' => '/savings-accounts/'] as $label => $link) $links[] = ['label' => $label, 'link' => $link];
@@ -437,7 +467,7 @@ $pages['auto-loans'] = [
                 'column_content_halves_right' => '<p>Ask if they offer MidSouth financing. Our indirect lending program lets you get a MidSouth auto loan on the showroom floor at participating local dealerships, and you can set up automatic payments right there, too!</p><p><button type="button" class="content-toggle" aria-expanded="false" aria-controls="dealer-list">View Participating Dealerships</button></p>',
                 'reverse_order_mobile' => 0,
             ],
-            $row('<ul class="dealer-list" id="dealer-list" hidden><li>' . implode('</li><li>', $dealers) . '</li></ul>', 'standard'),
+            $row('<ul class="dealer-list" id="dealer-list" hidden>' . implode('', $dealer_items) . '</ul>', 'standard'),
         ], 'dealers', 'lp-dots'),
         $band($intro('Not a Member Yet?', $membership('an auto loan'))),
         $list(

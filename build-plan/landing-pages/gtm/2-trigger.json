@@ -1,0 +1,36 @@
+{
+  "name": "Click - LP Apply Now",
+  "type": "click",
+  "filter": [
+    {
+      "type": "startsWith",
+      "parameter": [
+        {
+          "type": "TEMPLATE",
+          "key": "arg0",
+          "value": "{{Page Path}}"
+        },
+        {
+          "type": "TEMPLATE",
+          "key": "arg1",
+          "value": "/lp/"
+        }
+      ]
+    },
+    {
+      "type": "cssSelector",
+      "parameter": [
+        {
+          "type": "TEMPLATE",
+          "key": "arg0",
+          "value": "{{Click Element}}"
+        },
+        {
+          "type": "TEMPLATE",
+          "key": "arg1",
+          "value": "a.button[href=\"#application\"], a.button[href=\"#application\"] *"
+        }
+      ]
+    }
+  ]
+}

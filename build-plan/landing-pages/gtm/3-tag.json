@@ -1,0 +1,76 @@
+{
+  "name": "GA4 - LP Apply Now Click",
+  "type": "gaawe",
+  "firingTriggers": [
+    "Click - LP Apply Now"
+  ],
+  "tagFiringOption": "ONCE_PER_EVENT",
+  "parameter": [
+    {
+      "type": "BOOLEAN",
+      "key": "sendEcommerceData",
+      "value": "false"
+    },
+    {
+      "type": "TEMPLATE",
+      "key": "eventName",
+      "value": "apply_now_click"
+    },
+    {
+      "type": "TEMPLATE",
+      "key": "measurementIdOverride",
+      "value": "{{GA4 Data Stream ID}}"
+    },
+    {
+      "type": "LIST",
+      "key": "eventSettingsTable",
+      "list": [
+        {
+          "type": "MAP",
+          "map": [
+            {
+              "type": "TEMPLATE",
+              "key": "parameter",
+              "value": "button_text"
+            },
+            {
+              "type": "TEMPLATE",
+              "key": "parameterValue",
+              "value": "{{Click Text}}"
+            }
+          ]
+        },
+        {
+          "type": "MAP",
+          "map": [
+            {
+              "type": "TEMPLATE",
+              "key": "parameter",
+              "value": "button_location"
+            },
+            {
+              "type": "TEMPLATE",
+              "key": "parameterValue",
+              "value": "{{LP - Apply Button Location}}"
+            }
+          ]
+        },
+        {
+          "type": "MAP",
+          "map": [
+            {
+              "type": "TEMPLATE",
+              "key": "parameter",
+              "value": "landing_page"
+            },
+            {
+              "type": "TEMPLATE",
+              "key": "parameterValue",
+              "value": "{{Page Path}}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

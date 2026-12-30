@@ -1,0 +1,11 @@
+{
+  "name": "LP - Apply Button Location",
+  "type": "jsm",
+  "parameter": [
+    {
+      "type": "TEMPLATE",
+      "key": "javascript",
+      "value": "function () {\n  var el = {{Click Element}};\n  var link = el && el.closest ? el.closest('a.button[href=\"#application\"]') : null;\n  if (!link) return undefined;\n  if (link.closest('#landing-nav, .landing-nav')) return 'menu';\n  if (link.closest('.landing-hero')) return 'hero';\n  var section = link.closest('section, aside');\n  if (!section) return 'other';\n  if (section.id) return section.id;\n  var heading = section.querySelector('h2, h3');\n  return heading ? heading.textContent.replace(/\\s+/g, ' ').trim().slice(0, 100) : 'other';\n}"
+    }
+  ]
+}

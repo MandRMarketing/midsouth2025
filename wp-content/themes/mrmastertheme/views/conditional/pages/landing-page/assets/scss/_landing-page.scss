@@ -29,6 +29,22 @@ body.page-category-landing-page {
         }
     }
 
+    //site-wide notice bar: smaller on phones so it doesn't push the page down
+    aside#emergency-message {
+        @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+            padding: 8px 20px;
+
+            p {
+                font-size: 14px;
+                line-height: 20px;
+            }
+
+            a {
+                font-size: 15px;
+            }
+        }
+    }
+
     //section spacing: "double" is the design's full section padding
     article > *:has(> .module-settings > .padding[data-top-padding-desktop='double']) {
         padding-top: var(--lp-section);
@@ -262,6 +278,15 @@ body.page-category-landing-page {
                 display: none;
             }
         }
+    }
+
+    //keep the content above the pattern
+    .lp-dots > .container,
+    .lp-dots-left > .container,
+    .lp-dots > .content-row,
+    .lp-dots-left > .content-row {
+        position: relative;
+        z-index: 1;
     }
 
     //the design uses the same pattern at a different size & position in these sections
@@ -560,18 +585,18 @@ body.page-category-landing-page {
         }
     }
 
-    //text button with an arrow, which opens & closes the dealer list
+    //red button with an arrow, which opens & closes the dealer list
     .content-toggle {
         display: inline-flex;
         align-items: center;
         gap: 16px;
-        padding: 12px 0;
-        background: transparent;
+        padding: 10px 24px;
+        background-color: $color_red;
         border: none;
-        color: #0b0b0b;
+        color: $color_white;
         font-family: inherit;
         font-size: 18px;
-        font-weight: 700;
+        font-weight: 600;
         line-height: 1.5;
         text-align: left;
         cursor: pointer;
@@ -592,15 +617,16 @@ body.page-category-landing-page {
 
         &:hover,
         &:focus {
-            color: $color_red;
+            background-color: $color_red_dark;
         }
 
         &:focus-visible {
-            outline: 2px solid $color_red;
+            outline: 2px solid $color_black;
             outline-offset: 2px;
         }
 
         @media screen and (max-width: $breakpoint_tablet_medium_portrait) {
+            padding: 8px 20px;
             font-size: 16px;
         }
     }

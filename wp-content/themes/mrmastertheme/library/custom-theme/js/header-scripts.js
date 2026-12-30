@@ -11,7 +11,8 @@
     $(document).ready(function () {
         // Magnific - For Video Only
         $('.popup-video').magnificPopup({
-            disableOn: 480, 
+            //phones open YouTube instead, except on landing pages, so visitors stay on the page
+            disableOn: $('body').hasClass('page-category-landing-page') ? 0 : 480,
             type: 'iframe',
             mainClass: 'mfp-fade',
             removalDelay: 160,

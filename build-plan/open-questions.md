@@ -22,7 +22,7 @@ Grouped by the page each issue is on. Temporary URLs: Auto Loans `/lp/auto-loans
 ## Smaller content points
 
 ### Auto Loans only
-- **Dealer links:** Brynn to ask the client whether the dealer names should link to their websites. The addresses are in the client's dealer PDF (`/wp-content/uploads/2026/02/Indirect-Lending-Auto-Dealers_082025.pdf`).
+- **Dealer list:** four dealers have no working website, so they aren't linked: Five Star Chrysler, Dodge, Jeep, Ram of Warner Robins; Jeff Smith Chrysler, Dodge, Jeep, Ram; Pinky's Auto Sales; Swans Automotive. Ask the client for current addresses, or whether they still participate. Two others now go to a dealer with a different name: Phil Brannen Ford of Perry (Wingate Ford) and Sutton Chevrolet (Countryside Chevrolet). Ask whether to rename them.
 
 ### Personal Loans only
 - "The average credit card charges more than 20% APR" no longer cites a source: footnote 1 covers MidSouth's own rates. Client/compliance to confirm.

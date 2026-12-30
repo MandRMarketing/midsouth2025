@@ -4,7 +4,7 @@
 - Temporary URLs `/lp/auto-loans/`, `/lp/personal-loans/`, `/lp/auto-refinance/`, set to noindex. Final URLs come later.
 - The client's Ziflow edits are ignored.
 - On production, the message form goes to the same address as the site's Contact Form (Logan, 2026-12-22). Local keeps a placeholder.
-- Dealer names are plain text. The PDF button was replaced on 2026-12-29 by the design's "View Participating Dealerships" toggle. It starts closed and is a red button (client, via Ziflow, 2026-12-30).
+- Dealer names link to the dealers' websites, using the client's dealer PDF (approved 2026-12-30). Four without a working website stay plain text. The PDF button was replaced on 2026-12-29 by the design's "View Participating Dealerships" toggle. It starts closed and is a red button (client, via Ziflow, 2026-12-30).
 - Final videos supplied by Logan 2026-12-22: Donna B. (auto), Eric R. (personal), Ashley R. (refinance).
 - "Terms of Service" is removed from the footer. "Disclosures" was removed with the 2026-12-29 design, which puts the footnotes directly above the footer.
 - The `thefontzone.com` script is left off these pages.

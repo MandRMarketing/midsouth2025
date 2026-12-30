@@ -434,10 +434,10 @@ $pages['auto-loans'] = [
                 'column_count' => 'two',
                 'column_widths' => ['dual_column_width_selection' => 'variable', 'left_column_width' => 'one-half', 'right_column_width' => 'one-half'],
                 'column_content_halves_left' => '<h2>Already at the Dealership?</h2>',
-                'column_content_halves_right' => '<p>Ask if they offer MidSouth financing. Our indirect lending program lets you get a MidSouth auto loan on the showroom floor at participating local dealerships, and you can set up automatic payments right there, too!</p><p><button type="button" class="content-toggle" aria-expanded="true" aria-controls="dealer-list">View Participating Dealerships</button></p>',
+                'column_content_halves_right' => '<p>Ask if they offer MidSouth financing. Our indirect lending program lets you get a MidSouth auto loan on the showroom floor at participating local dealerships, and you can set up automatic payments right there, too!</p><p><button type="button" class="content-toggle" aria-expanded="false" aria-controls="dealer-list">View Participating Dealerships</button></p>',
                 'reverse_order_mobile' => 0,
             ],
-            $row('<ul class="dealer-list" id="dealer-list"><li>' . implode('</li><li>', $dealers) . '</li></ul>', 'standard'),
+            $row('<ul class="dealer-list" id="dealer-list" hidden><li>' . implode('</li><li>', $dealers) . '</li></ul>', 'standard'),
         ], 'dealers', 'lp-dots'),
         $band($intro('Not a Member Yet?', $membership('an auto loan'))),
         $list(
@@ -447,7 +447,7 @@ $pages['auto-loans'] = [
                 [$img('lp-icon-car.svg'), "Vehicle details, if you've picked one: year, make, model, VIN, and mileage, or the dealer's buyer's order"],
                 [$img('lp-icon-receipt.svg'), 'Proof of income, such as recent pay stubs'],
                 [$img('lp-icon-payments.svg'), 'Trade-in details, if you have one: current lender and payoff amount'],
-                [$img('lp-icon-article.svg'), 'Proof of auto insurance'],
+                [$img('lp-icon-insurance.svg'), 'Proof of auto insurance'],
             ],
             $img('lp-checklist-auto.jpg'),
             'right',
@@ -522,16 +522,16 @@ $pages['personal-loans'] = [
             0,
             $common('rates')
         ),
-        $band($intro('Pay Off High-Interest Credit Cards With One Fixed Payment', 'Juggling balances on several credit cards? The average credit card charges more than 20% APR.² A MidSouth Signature Loan can combine those balances into one loan, with rates as low as 9.90% APR¹ and one predictable monthly payment.') . $button('Apply Now')),
+        $band($intro('Pay Off High-Interest Credit Cards With One Fixed Payment', 'Juggling balances on several credit cards? The average credit card charges more than 20% APR.¹ A MidSouth Signature Loan can combine those balances into one loan, with rates as low as 9.90% APR¹ and one predictable monthly payment.') . $button('Apply Now')),
         $list(
             $intro("A Personal Loan for Life's Surprises and Big Moments", 'When life happens, you might not have all the funds you need to pay for it. A signature loan from MidSouth can help you cover:'),
             [
-                [$img('lp-icon-id-card.svg'), 'Emergency expenses'],
-                [$img('lp-icon-car.svg'), 'Medical bills'],
-                [$img('lp-icon-receipt.svg'), 'Home and car repairs'],
+                [$img('lp-icon-emergency.svg'), 'Emergency expenses'],
+                [$img('lp-icon-medical.svg'), 'Medical bills'],
+                [$img('lp-icon-repairs.svg'), 'Home and car repairs'],
                 [$img('lp-icon-payments.svg'), 'Large purchases'],
-                [$img('lp-icon-article.svg'), 'Travel and vacations'],
-                [$img('lp-icon-article.svg'), 'Weddings'],
+                [$img('lp-icon-travel.svg'), 'Travel and vacations'],
+                [$img('lp-icon-wedding.svg'), 'Weddings'],
             ],
             $img('lp-life-moments.jpg'),
             'left',
@@ -573,7 +573,7 @@ $pages['personal-loans'] = [
             $intro("Items You'll Need Before You Apply for a Personal Loan", 'Have the following handy before starting the application:'),
             [
                 [$img('lp-icon-id-card.svg'), "Driver's license or state ID"],
-                [$img('lp-icon-car.svg'), 'Proof of income, such as recent pay stubs'],
+                [$img('lp-icon-receipt.svg'), 'Proof of income, such as recent pay stubs'],
                 [$img('lp-icon-payments.svg'), "The amount you'd like to borrow and what it's for"],
                 [$img('lp-icon-account.svg'), "For a Share Secured Loan: the MidSouth savings account or certificate you'll use as collateral"],
             ],
@@ -595,7 +595,6 @@ $pages['personal-loans'] = [
         $message('Have a question about personal loans or rates? Fill out this form, and a team member will reach out shortly.'),
         $disclosures([
             '¹APR – Annual Percentage Rate. APR is accurate as of October 1, 2026. Rates listed are our best rates (A+ credit) based on credit approval and our lending requirements. Rates are accurate as of the above date &amp; are subject to change. The actual interest offered may be higher depending on the applicant’s credit rating &amp; other underwriting factors. Rates &amp; terms are subject to change. Membership requirements apply. For questions or complaints, please call <a href="tel:4784719946">478-471-9946</a>. Equal Opportunity Lender.',
-            '²Federal Reserve G.19, August 2026.',
         ]),
     ],
 ];
@@ -680,15 +679,15 @@ $pages['auto-refinance'] = [
                 [$img('lp-icon-id-card.svg'), "Driver's license or state ID"],
                 [$img('lp-icon-loan-statement.svg'), "Your current lender's name and loan account number (a recent statement works)"],
                 [$img('lp-icon-car.svg'), 'Vehicle details: year, make, model, VIN, and mileage'],
-                [$img('lp-icon-payments.svg'), 'Proof of income, such as recent pay stubs'],
-                [$img('lp-icon-receipt.svg'), 'Proof of auto insurance'],
+                [$img('lp-icon-receipt.svg'), 'Proof of income, such as recent pay stubs'],
+                [$img('lp-icon-insurance.svg'), 'Proof of auto insurance'],
             ],
             $img('lp-checklist-auto.jpg'),
             'right',
             $common('', 'lp-dots')
         ),
         $faqs($intro('Your Auto Refinance Questions, Answered'), [
-            'Will refinancing my auto loan lower my monthly payment?' => 'It can, through a lower rate, a longer term, or both. Keep in mind that a longer term may lower your payment but increase the total interest you pay over the life of the loan.⁴',
+            'Will refinancing my auto loan lower my monthly payment?' => 'It can, through a lower rate, a longer term, or both. Keep in mind that a longer term may lower your payment but increase the total interest you pay over the life of the loan.',
             'Can I refinance an auto loan from a bank or dealership?' => "Yes. Whether your loan came through a dealership, an automaker's finance company, or a national bank, you can apply to move it to MidSouth.",
             'How much could I save by refinancing with MidSouth?' => 'It depends on your current rate, balance, remaining term, and credit. On average, credit union members who refinance save $102 a month.² Use the calculator above for an estimate, or call our lending team for a personal look at your numbers.',
             'Does applying for a new auto loan affect my credit?' => $credit_check_answer,
@@ -702,7 +701,6 @@ $pages['auto-refinance'] = [
             '¹' . $auto_apr_disclosure . ' For questions or complaints, please call <a href="tel:4784719946">478.471.9946</a>. Equal Opportunity Lender.',
             '²Average monthly savings for borrowers who refinanced with a credit union, Experian, Q2 2026. Your savings will depend on your current loan, rate, term, and credit.',
             $gap_disclosure,
-            '⁴Extending your loan term may lower your monthly payment but may increase the total amount of interest paid over the life of the loan.',
         ]),
     ],
 ];

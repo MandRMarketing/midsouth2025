@@ -1,0 +1,51 @@
+# Landing page tracking
+
+Checked 2026-12-29 against the live pages and the published container `GTM-THGHDZD9` (version 2). On the same
+day, five changes were made through the browser and **published as version 3** at Logan's request (to roll back, publish version 2).
+Nothing has been changed in GA4, Meta or JotForm.
+
+## Apply Now click: live
+Variable `LP - Apply Button Location`, trigger `Click - LP Apply Now`, tag `GA4 - LP Apply Now Click`. Copies are in `gtm/`, in the
+toolkit's `gtm plan-entity` format. They send the GA4 event `apply_now_click`
+with `button_text`, `button_location` and `landing_page`. The trigger is limited to `/lp/`.
+
+- Use an **All Elements** click trigger. A Just Links trigger never fires on these buttons, because the theme's smooth-scroll
+  script stops the click before GTM's link listener sees it.
+- The trigger rule was tested on the live pages: one matching click event per button click on all three.
+
+## Meta base pixel: live, whole site
+The existing `Meta Pixel - All Pages` tag (PageView, advanced matching off) is unpaused, and the `Meta Pixel ID` variable is set to
+`1092182092510052`, replacing a placeholder. It fires on the whole site, not only `/lp/` (Logan, 2026-12-29). Don't also paste the
+pixel script into the theme or a Custom HTML tag. `Meta - Contact Form Submission` and `Meta - Phone Link Click` stay paused until
+the Meta events are agreed.
+
+## Draft tested in GTM Preview, 2026-12-29
+On all three live pages (desktop, one browser): one PageView to pixel `1092182092510052` per page load, and one `apply_now_click` to
+`G-2PGSSJFS95` per click on every Apply button, with the right text, location and page. Not checked: GA4 and Events Manager
+reports, or a phone. Ad blockers stop the pixel, so test with them off.
+
+## Checked live after publishing, 2026-12-29
+- One PageView per page load on the three landing pages and the home page.
+- One `apply_now_click` per click on every visible Apply button on all three pages, and on Auto Loans at phone width.
+- **Meta receives only the domain, not the page path** (`dl=https://www.midsouthfcu.org`). The pixel's own settings from Meta have
+  Protected Data Mode on, which fits; confirm in Events Manager. Until then, don't plan audiences or conversions based on page URLs.
+- Meta's bot blocking is on, so headless browsers send no PageView. Check the pixel in a normal browser.
+
+## Campaign parameters: the form needs fields
+JotForm's embed already copies the page's query string into the form's address (confirmed live on all three pages with test
+`utm_*`, `gclid` and `fbclid` values). The form has no fields to receive them. It needs hidden fields whose **unique names** are:
+`utm_source`, `utm_medium`, `utm_campaign`, `utm_id`, `utm_content`, `utm_term`, `gclid`, `fbclid`. No theme change is needed.
+Adding them changes MidSouth's form. The parameters are lost if the visitor leaves the page they landed on before applying.
+
+## Application submission: detected in code, on hold
+- The form shows its thank-you text inside the embed; there is no thank-you page to track.
+- The theme pushes `loan_application_submitted` to the dataLayer once per page view when JotForm reports `submission-completed`,
+  with `form_id` and `landing_page` and no applicant data. It runs only on landing pages, so the main site's application page is
+  not counted. It has not been confirmed with a real submission.
+- GTM can map this to the strategy's GA4 name, `loan_application_submit`, and take the product from `landing_page`. Wait for Drew
+  to agree on the primary conversion.
+
+## Other findings
+- The message form on these pages should already send the GA4 event `mr_contact_form_submission`. Don't add a second
+  `contact_form_submit` tag beside it.
+- Consent was set to "granted" before any cookie banner choice in the test browser, so tags can fire before a visitor chooses.

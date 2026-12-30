@@ -17,21 +17,23 @@ Grouped by the page each issue is on. Temporary URLs: Auto Loans `/lp/auto-loans
 3. **Rates:** client to confirm the rates on each page.
 4. **Final URLs** (Drew Parks).
 5. **Message form:** needs a full test on a domain the reCAPTCHA keys accept.
-6. **JotForm tracking:** needs one real test submission, then a GTM trigger on `loan_application_submitted`.
+6. **JotForm tracking:** needs one real test submission, then a GTM trigger on `loan_application_submitted`. See `landing-pages/tracking.md`.
 
 ## Smaller content points
 
+### Auto Loans only
+- **Dealer links:** Brynn to ask the client whether the dealer names should link to their websites. The addresses are in the client's dealer PDF (`/wp-content/uploads/2026/02/Indirect-Lending-Auto-Dealers_082025.pdf`).
+
 ### Personal Loans only
-- Figma drops footnote 2 (Federal Reserve G.19), the source for "more than 20% APR". The page keeps it. Designer to confirm.
+- "The average credit card charges more than 20% APR" no longer cites a source: footnote 1 covers MidSouth's own rates. Client/compliance to confirm.
 - Figma leaves "Educational costs" off the "Life's Surprises" list; the copy doc has it. Built to Figma.
-- Some list icons are reused for unrelated items, as in Figma (for example, a car beside "Medical bills" and beside "Proof of income").
 
 ### Auto Refinance only
 - "Ashley R." (video testimonial) had a typo in the source, now fixed.
-- Figma drops the text of footnote 4 (extending the loan term) but the first FAQ still refers to it. The page keeps it. Designer to confirm.
-- Some checklist icons are reused for unrelated items, as in Figma (for example, a receipt beside "Proof of auto insurance").
 
 ### All three pages
+- **JotForm account changes** (can't be done from the site): hide the Social Security number as it is typed, and remove "Powered by Jotform".
+- Figma still shows "Terms of Service" in the footer. It stays off (Logan, 2026-12-21).
 - Figma dates the auto APR footnotes October 13, 2026; the pages keep December 14, 2026.
 - The footer company name differs from the design's.
 - The loan application's fields don't match Figma (outlined white fields instead of grey ones without borders). They are styled in JotForm, which the page can't override.

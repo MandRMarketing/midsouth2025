@@ -52,9 +52,13 @@ Short Text fields were added above Submit in form `260716264091051` (IDs 93-100)
   `G-2PGSSJFS95` with only `landing_page`. A duplicate and a message from another sender were ignored. No application was submitted.
   The test left one `loan_application_submit` event in GA4 on that date.
 - Checked again after publishing, with tracking requests blocked: all three landing pages send the event once, and the homepage doesn't.
-  A real JotForm submission is still untested.
+- Tested with a real JotForm submission on 2026-12-31, using a copy of the form (`263646180104149`, "TEST - do not use") swapped into the
+  live Auto Loans page in one browser tab. JotForm's own message sent one `loan_application_submit` to GA4 with only `landing_page`, and
+  the hidden `utm_source`, `utm_medium` and `utm_campaign` fields saved. The copy has no staff email, push alerts or integrations, and its
+  SSN and driver's license fields are optional so no ID numbers were entered. The real form (`260716264091051`) wasn't submitted or
+  changed. It emails `loanapplications@midsouthfcu.org`, so don't test on it. The copy still needs deleting.
 - Keep the old `Ads - ...` conversion tags in GTM paused: conversions now come from GA4.
-- Order: one real test application (tell MidSouth first), mark the GA4 key event, import it into Google Ads as
+- Order: mark the GA4 key event, import it into Google Ads as
   primary, then make "Lead form - Submit" secondary. Import from GA4 only; a separate Google Ads tag would count applications twice.
 
 ## Google Ads and GA4, 2026-12-31

@@ -17,7 +17,7 @@ Grouped by the page each issue is on. Temporary URLs: Auto Loans `/lp/auto-loans
 3. **Rates:** client to confirm the rates on each page.
 4. **Final URLs** (Drew Parks).
 5. **Message form:** needs a full test on a domain the reCAPTCHA keys accept.
-6. **JotForm tracking:** the GTM tag is live (version 4). Needs one real test submission, then the GA4 key event and the Google Ads import. See `landing-pages/tracking.md`.
+6. **JotForm tracking:** the GTM tag is live (version 4) and passed a test on a copy of the form. Still needs the GA4 key event, the Google Ads import, and the test copy deleted from JotForm. See `landing-pages/tracking.md`.
 
 ## Smaller content points
 

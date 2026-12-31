@@ -58,8 +58,9 @@ Short Text fields were added above Submit in form `260716264091051` (IDs 93-100)
   SSN and driver's license fields are optional so no ID numbers were entered. The real form (`260716264091051`) wasn't submitted or
   changed. It emails `loanapplications@midsouthfcu.org`, so don't test on it. The copy still needs deleting.
 - Keep the old `Ads - ...` conversion tags in GTM paused: conversions now come from GA4.
-- Order: mark the GA4 key event, import it into Google Ads as
-  primary. Import from GA4 only; a separate Google Ads tag would count applications twice.
+- On 2026-12-31, at Logan's request, `loan_application_submit` was marked as a GA4 key event (no default value) and imported into Google
+  Ads as **primary**: goal "Request quote" (Google doesn't offer this event under "Submit lead form"), one conversion per click, 90-day
+  window, $1 placeholder value. Don't add a separate Google Ads tag; it would count applications twice.
 
 ## Google Ads and GA4, 2026-12-31
 - MidSouth's GA4 property (`251087417`, stream `G-2PGSSJFS95`) was linked to its Google Ads account on 2026-12-30.
@@ -69,8 +70,8 @@ Short Text fields were added above Submit in form `260716264091051` (IDs 93-100)
   GA4, category Contact, **secondary**). Removed "Contact Form Submission" and "Phone Link Click", which listened for old event names
   the site doesn't send. A conversion's GA4 event can't be edited after it is created.
 - Both events cover the whole site, not only `/lp/`.
-- Nothing in Google Ads counts submitted applications yet. "Lead form - Submit" (Google's own lead form) was made secondary
-  on 2026-12-31 at Logan's request, so the account has no primary conversion until `loan_application_submit` is imported.
+- `loan_application_submit` is the only active primary conversion. "Lead form - Submit" (Google's own lead form) was made secondary on
+  2026-12-31 at Logan's request. The "Submit lead form" and "Contact" goals show "Misconfigured" because they have no primary; expected.
 - On 2026-12-30 the paused refinance ads still pointed to `/lp/auto-loans/`. Change them to `/lp/auto-refinance/` before launch.
 
 ## Other findings

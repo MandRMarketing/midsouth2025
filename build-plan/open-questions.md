@@ -17,7 +17,7 @@ Grouped by the page each issue is on. Temporary URLs: Auto Loans `/lp/auto-loans
 3. **Rates:** client to confirm the rates on each page.
 4. **Final URLs** (Drew Parks).
 5. **Message form:** needs a full test on a domain the reCAPTCHA keys accept.
-6. **JotForm tracking:** needs one real test submission, then a GTM trigger on `loan_application_submitted`. See `landing-pages/tracking.md`.
+6. **JotForm tracking:** the GTM tag is live (version 4) and passed a test on a copy of the form. The GA4 key event and the primary Google Ads conversion are set up. Still to do: confirm Google Ads records a conversion once ads run. See `landing-pages/tracking.md`.
 
 ## Smaller content points
 

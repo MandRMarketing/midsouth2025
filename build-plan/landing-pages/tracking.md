@@ -2,7 +2,7 @@
 
 Checked 2026-12-29 against the live pages and the published container `GTM-THGHDZD9` (version 2). On the same
 day, five changes were made through the browser and **published as version 3** at Logan's request (to roll back, publish version 2).
-Nothing has been changed in GA4 or Meta. JotForm: see "Campaign parameters".
+Nothing has been changed in Meta. GA4: see "Google Ads and GA4". JotForm: see "Campaign parameters".
 
 ## Apply Now click: live
 Variable `LP - Apply Button Location`, trigger `Click - LP Apply Now`, tag `GA4 - LP Apply Now Click`. Copies are in `gtm/`, in the
@@ -40,13 +40,40 @@ Short Text fields were added above Submit in form `260716264091051` (IDs 93-100)
 - The main site's `/loan-application/` page uses the same form, so its applications record them too when the address has them.
 - The parameters are lost if the visitor leaves the page they landed on before applying.
 
-## Application submission: detected in code, on hold
+## Application submission: live in GTM version 4
 - The form shows its thank-you text inside the embed; there is no thank-you page to track.
 - The theme pushes `loan_application_submitted` to the dataLayer once per page view when JotForm reports `submission-completed`,
   with `form_id` and `landing_page` and no applicant data. It runs only on landing pages, so the main site's application page is
   not counted. It has not been confirmed with a real submission.
-- GTM can map this to the strategy's GA4 name, `loan_application_submit`, and take the product from `landing_page`. Wait for Drew
-  to agree on the primary conversion.
+- Drew agreed on 2026-12-31 (through Logan) that a submitted application is the primary Google Ads conversion.
+- `gtm/4-trigger-application.json` and `gtm/5-tag-application.json` send the GA4 event `loan_application_submit` with `landing_page`
+  only. **Published as version 4** on 2026-12-31 at Logan's request (to roll back, publish version 3).
+- Tested in GTM Preview on 2026-12-31, live Auto Loans page, with a simulated JotForm message: one `loan_application_submit` reached
+  `G-2PGSSJFS95` with only `landing_page`. A duplicate and a message from another sender were ignored. No application was submitted.
+  The test left one `loan_application_submit` event in GA4 on that date.
+- Checked again after publishing, with tracking requests blocked: all three landing pages send the event once, and the homepage doesn't.
+- Tested with a real JotForm submission on 2026-12-31, using a copy of the form (`263646180104149`, "TEST - do not use") swapped into the
+  live Auto Loans page in one browser tab. JotForm's own message sent one `loan_application_submit` to GA4 with only `landing_page`, and
+  the hidden `utm_source`, `utm_medium` and `utm_campaign` fields saved. The copy has no staff email, push alerts or integrations, and its
+  SSN and driver's license fields are optional so no ID numbers were entered. The real form (`260716264091051`) wasn't submitted or
+  changed. It emails `loanapplications@midsouthfcu.org`, so don't test on it. The copy was moved to JotForm's
+  trash on 2026-12-31 (deleted for good after 30 days).
+- Keep the old `Ads - ...` conversion tags in GTM paused: conversions now come from GA4.
+- On 2026-12-31, at Logan's request, `loan_application_submit` was marked as a GA4 key event (no default value) and imported into Google
+  Ads as **primary**: goal "Request quote" (Google doesn't offer this event under "Submit lead form"), one conversion per click, 90-day
+  window, $1 placeholder value. Don't add a separate Google Ads tag; it would count applications twice.
+
+## Google Ads and GA4, 2026-12-31
+- MidSouth's GA4 property (`251087417`, stream `G-2PGSSJFS95`) was linked to its Google Ads account on 2026-12-30.
+- `mr_contact_form_submission` and `mr_phone_link_click` were marked as GA4 key events at Logan's request. To undo, clear their stars
+  in Admin > Events.
+- Google Ads conversions, changed at Logan's request: added `mr_phone_link_click` and `mr_contact_form_submission` (imported from
+  GA4, category Contact, **secondary**). Removed "Contact Form Submission" and "Phone Link Click", which listened for old event names
+  the site doesn't send. A conversion's GA4 event can't be edited after it is created.
+- Both events cover the whole site, not only `/lp/`.
+- `loan_application_submit` is the only active primary conversion. "Lead form - Submit" (Google's own lead form) was made secondary on
+  2026-12-31 at Logan's request. The "Submit lead form" and "Contact" goals show "Misconfigured" because they have no primary; expected.
+- On 2026-12-30 the paused refinance ads still pointed to `/lp/auto-loans/`. Change them to `/lp/auto-refinance/` before launch.
 
 ## Other findings
 - The message form on these pages should already send the GA4 event `mr_contact_form_submission`. Don't add a second

@@ -1,0 +1,46 @@
+{
+  "name": "GA4 - LP Loan Application Submit",
+  "type": "gaawe",
+  "firingTriggers": [
+    "Event - LP Loan Application Submitted"
+  ],
+  "tagFiringOption": "ONCE_PER_EVENT",
+  "parameter": [
+    {
+      "type": "BOOLEAN",
+      "key": "sendEcommerceData",
+      "value": "false"
+    },
+    {
+      "type": "TEMPLATE",
+      "key": "eventName",
+      "value": "loan_application_submit"
+    },
+    {
+      "type": "TEMPLATE",
+      "key": "measurementIdOverride",
+      "value": "{{GA4 Data Stream ID}}"
+    },
+    {
+      "type": "LIST",
+      "key": "eventSettingsTable",
+      "list": [
+        {
+          "type": "MAP",
+          "map": [
+            {
+              "type": "TEMPLATE",
+              "key": "parameter",
+              "value": "landing_page"
+            },
+            {
+              "type": "TEMPLATE",
+              "key": "parameterValue",
+              "value": "{{Page Path}}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

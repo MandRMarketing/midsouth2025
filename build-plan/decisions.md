@@ -40,3 +40,6 @@ Built from the Figma file as it stood on 2026-12-29. Where the pages still diffe
 - List icons follow the designer's updated Figma icons.
 - The site-wide notice bar uses smaller text on phones, on the landing pages only.
 - Videos open in a popup on phones too, on the landing pages only. The rest of the site sends phones to YouTube, which also fails inside Ziflow's preview.
+
+## Google Ads conversions (2026-12-31)
+- A submitted loan application is the primary conversion (Drew, through Logan). Contact form and phone link clicks are secondary.

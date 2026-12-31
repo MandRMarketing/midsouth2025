@@ -1,0 +1,21 @@
+{
+  "name": "Event - LP Loan Application Submitted",
+  "type": "customEvent",
+  "customEventFilter": [
+    {
+      "type": "equals",
+      "parameter": [
+        {
+          "type": "TEMPLATE",
+          "key": "arg0",
+          "value": "{{_event}}"
+        },
+        {
+          "type": "TEMPLATE",
+          "key": "arg1",
+          "value": "loan_application_submitted"
+        }
+      ]
+    }
+  ]
+}

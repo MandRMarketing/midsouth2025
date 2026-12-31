@@ -2,7 +2,7 @@
 
 Checked 2026-12-29 against the live pages and the published container `GTM-THGHDZD9` (version 2). On the same
 day, five changes were made through the browser and **published as version 3** at Logan's request (to roll back, publish version 2).
-Nothing has been changed in GA4 or Meta. JotForm: see "Campaign parameters".
+Nothing has been changed in Meta. GA4: see "Google Ads and GA4". JotForm: see "Campaign parameters".
 
 ## Apply Now click: live
 Variable `LP - Apply Button Location`, trigger `Click - LP Apply Now`, tag `GA4 - LP Apply Now Click`. Copies are in `gtm/`, in the
@@ -47,6 +47,15 @@ Short Text fields were added above Submit in form `260716264091051` (IDs 93-100)
   not counted. It has not been confirmed with a real submission.
 - GTM can map this to the strategy's GA4 name, `loan_application_submit`, and take the product from `landing_page`. Wait for Drew
   to agree on the primary conversion.
+
+## Google Ads and GA4, 2026-12-31
+- MidSouth's GA4 property (`251087417`, stream `G-2PGSSJFS95`) was linked to its Google Ads account on 2026-12-30.
+- `mr_contact_form_submission` and `mr_phone_link_click` were marked as GA4 key events at Logan's request. To undo, clear their stars
+  in Admin > Events.
+- The Google Ads conversions "Contact Form Submission" and "Phone Link Click" listen for old event names the site doesn't send, so
+  they can't record. Replace them with conversions made from the two `mr_` events.
+- Nothing in Google Ads counts submitted applications yet, and all three conversions there are primary.
+- On 2026-12-30 the paused refinance ads still pointed to `/lp/auto-loans/`. Change them to `/lp/auto-refinance/` before launch.
 
 ## Other findings
 - The message form on these pages should already send the GA4 event `mr_contact_form_submission`. Don't add a second

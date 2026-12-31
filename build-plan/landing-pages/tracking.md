@@ -40,19 +40,21 @@ Short Text fields were added above Submit in form `260716264091051` (IDs 93-100)
 - The main site's `/loan-application/` page uses the same form, so its applications record them too when the address has them.
 - The parameters are lost if the visitor leaves the page they landed on before applying.
 
-## Application submission: in GTM as an unpublished draft
+## Application submission: live in GTM version 4
 - The form shows its thank-you text inside the embed; there is no thank-you page to track.
 - The theme pushes `loan_application_submitted` to the dataLayer once per page view when JotForm reports `submission-completed`,
   with `form_id` and `landing_page` and no applicant data. It runs only on landing pages, so the main site's application page is
   not counted. It has not been confirmed with a real submission.
 - Drew agreed on 2026-12-31 (through Logan) that a submitted application is the primary Google Ads conversion.
 - `gtm/4-trigger-application.json` and `gtm/5-tag-application.json` send the GA4 event `loan_application_submit` with `landing_page`
-  only. Both were added to GTM workspace 4 on 2026-12-31. Not published; version 3 is still live.
+  only. **Published as version 4** on 2026-12-31 at Logan's request (to roll back, publish version 3).
 - Tested in GTM Preview on 2026-12-31, live Auto Loans page, with a simulated JotForm message: one `loan_application_submit` reached
   `G-2PGSSJFS95` with only `landing_page`. A duplicate and a message from another sender were ignored. No application was submitted.
   The test left one `loan_application_submit` event in GA4 on that date.
+- Checked again after publishing, with tracking requests blocked: all three landing pages send the event once, and the homepage doesn't.
+  A real JotForm submission is still untested.
 - Keep the old `Ads - ...` conversion tags in GTM paused: conversions now come from GA4.
-- Order: publish, one real test application (tell MidSouth first), mark the GA4 key event, import it into Google Ads as
+- Order: one real test application (tell MidSouth first), mark the GA4 key event, import it into Google Ads as
   primary, then make "Lead form - Submit" secondary. Import from GA4 only; a separate Google Ads tag would count applications twice.
 
 ## Google Ads and GA4, 2026-12-31

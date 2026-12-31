@@ -40,15 +40,16 @@ Short Text fields were added above Submit in form `260716264091051` (IDs 93-100)
 - The main site's `/loan-application/` page uses the same form, so its applications record them too when the address has them.
 - The parameters are lost if the visitor leaves the page they landed on before applying.
 
-## Application submission: GTM draft ready, not added yet
+## Application submission: in GTM as an unpublished draft
 - The form shows its thank-you text inside the embed; there is no thank-you page to track.
 - The theme pushes `loan_application_submitted` to the dataLayer once per page view when JotForm reports `submission-completed`,
   with `form_id` and `landing_page` and no applicant data. It runs only on landing pages, so the main site's application page is
   not counted. It has not been confirmed with a real submission.
 - Drew agreed on 2026-12-31 (through Logan) that a submitted application is the primary Google Ads conversion.
 - `gtm/4-trigger-application.json` and `gtm/5-tag-application.json` send the GA4 event `loan_application_submit` with `landing_page`
-  only. They are drafts: nothing is in GTM yet.
-- Order: add to GTM, publish, one real test application (tell MidSouth first), mark the GA4 key event, import it into Google Ads as
+  only. Both were added to GTM workspace 4 on 2026-12-31. Not tested in Preview or published; version 3 is still live.
+- Keep the old `Ads - ...` conversion tags in GTM paused: conversions now come from GA4.
+- Order: test in Preview, publish, one real test application (tell MidSouth first), mark the GA4 key event, import it into Google Ads as
   primary, then make "Lead form - Submit" secondary. Import from GA4 only; a separate Google Ads tag would count applications twice.
 
 ## Google Ads and GA4, 2026-12-31

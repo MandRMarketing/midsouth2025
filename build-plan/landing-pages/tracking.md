@@ -56,7 +56,8 @@ Short Text fields were added above Submit in form `260716264091051` (IDs 93-100)
   live Auto Loans page in one browser tab. JotForm's own message sent one `loan_application_submit` to GA4 with only `landing_page`, and
   the hidden `utm_source`, `utm_medium` and `utm_campaign` fields saved. The copy has no staff email, push alerts or integrations, and its
   SSN and driver's license fields are optional so no ID numbers were entered. The real form (`260716264091051`) wasn't submitted or
-  changed. It emails `loanapplications@midsouthfcu.org`, so don't test on it. The copy still needs deleting.
+  changed. It emails `loanapplications@midsouthfcu.org`, so don't test on it. The copy was moved to JotForm's
+  trash on 2026-12-31 (deleted for good after 30 days).
 - Keep the old `Ads - ...` conversion tags in GTM paused: conversions now come from GA4.
 - On 2026-12-31, at Logan's request, `loan_application_submit` was marked as a GA4 key event (no default value) and imported into Google
   Ads as **primary**: goal "Request quote" (Google doesn't offer this event under "Submit lead form"), one conversion per click, 90-day

@@ -52,9 +52,11 @@ Short Text fields were added above Submit in form `260716264091051` (IDs 93-100)
 - MidSouth's GA4 property (`251087417`, stream `G-2PGSSJFS95`) was linked to its Google Ads account on 2026-12-30.
 - `mr_contact_form_submission` and `mr_phone_link_click` were marked as GA4 key events at Logan's request. To undo, clear their stars
   in Admin > Events.
-- The Google Ads conversions "Contact Form Submission" and "Phone Link Click" listen for old event names the site doesn't send, so
-  they can't record. Replace them with conversions made from the two `mr_` events.
-- Nothing in Google Ads counts submitted applications yet, and all three conversions there are primary.
+- Google Ads conversions, changed at Logan's request: added `mr_phone_link_click` and `mr_contact_form_submission` (imported from
+  GA4, category Contact, **secondary**). Removed "Contact Form Submission" and "Phone Link Click", which listened for old event names
+  the site doesn't send. A conversion's GA4 event can't be edited after it is created.
+- Both events cover the whole site, not only `/lp/`.
+- Nothing in Google Ads counts submitted applications yet. "Lead form - Submit" (Google's own lead form) is the only primary conversion.
 - On 2026-12-30 the paused refinance ads still pointed to `/lp/auto-loans/`. Change them to `/lp/auto-refinance/` before launch.
 
 ## Other findings

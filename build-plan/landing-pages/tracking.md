@@ -47,9 +47,12 @@ Short Text fields were added above Submit in form `260716264091051` (IDs 93-100)
   not counted. It has not been confirmed with a real submission.
 - Drew agreed on 2026-12-31 (through Logan) that a submitted application is the primary Google Ads conversion.
 - `gtm/4-trigger-application.json` and `gtm/5-tag-application.json` send the GA4 event `loan_application_submit` with `landing_page`
-  only. Both were added to GTM workspace 4 on 2026-12-31. Not tested in Preview or published; version 3 is still live.
+  only. Both were added to GTM workspace 4 on 2026-12-31. Not published; version 3 is still live.
+- Tested in GTM Preview on 2026-12-31, live Auto Loans page, with a simulated JotForm message: one `loan_application_submit` reached
+  `G-2PGSSJFS95` with only `landing_page`. A duplicate and a message from another sender were ignored. No application was submitted.
+  The test left one `loan_application_submit` event in GA4 on that date.
 - Keep the old `Ads - ...` conversion tags in GTM paused: conversions now come from GA4.
-- Order: test in Preview, publish, one real test application (tell MidSouth first), mark the GA4 key event, import it into Google Ads as
+- Order: publish, one real test application (tell MidSouth first), mark the GA4 key event, import it into Google Ads as
   primary, then make "Lead form - Submit" secondary. Import from GA4 only; a separate Google Ads tag would count applications twice.
 
 ## Google Ads and GA4, 2026-12-31
